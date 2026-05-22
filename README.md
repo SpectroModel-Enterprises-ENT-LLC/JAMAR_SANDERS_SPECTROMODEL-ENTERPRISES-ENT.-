@@ -2,17 +2,17 @@ Patented music analytics and creative intelligence platform integrating machine 
 @mkjnhubgy123456789 ➜ /workspaces/SPECTROMODEL-ENTERPRISES-ENT.- (main) $  source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 (.venv) @mkjnhubgy123456789 ➜ /workspaces/SPECTROMODEL-ENTERPRISES-ENT.- (main) $ ## SpectroModel Pipeline
 
-![Pipeline](media/Screenshot%202026-05-17%20115737.png)
+
 
 ## Streaming Analytics
 
-![Analytics](media/Screenshot%202026-05-18%20232305.png)
+
 bash: ![Pipeline]: event not found
 bash: ![Analytics]: event not found
 (.venv) @mkjnhubgy123456789 ➜ /workspaces/SPECTROMODEL-ENTERPRISES-ENT.- (main) $ ## SpectroModel Pipeline
 
-![Pipeline](media/Screenshot%202026-05-17%20115737.png)
+
 
 ## Streaming Analytics
 
-![Analytics](media/Screenshot%202026-05-18%20232305.png)
+
