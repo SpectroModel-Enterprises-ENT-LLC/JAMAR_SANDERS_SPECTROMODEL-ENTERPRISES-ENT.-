@@ -243,7 +243,7 @@ Return comprehensive JSON analysis.`;
   if (isLoading) return <div className="flex items-center justify-center h-screen text-white">Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-transparent p-4 md:p-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0118] via-[#0f0520] to-[#050015] p-4 md:p-8">
       <NetworkErrorBanner />
       <AILearningBanner />
       <LimitLocker feature="analysis_uploads" featureKey="LYRICS_ANALYZER" user={currentUser} />

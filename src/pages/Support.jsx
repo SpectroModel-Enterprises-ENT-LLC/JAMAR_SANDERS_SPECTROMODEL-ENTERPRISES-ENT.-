@@ -134,6 +134,19 @@ export default function SupportPage() {
           </Card>
         </div>
 
+        {/* PRIVACY NOTICE */}
+        <Card className="bg-red-950/20 border border-red-500/30 shadow-lg backdrop-blur-md rounded-xl overflow-hidden">
+          <CardContent className="p-4">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+              <div className="text-xs text-red-200/80">
+                <p className="font-bold text-red-300 mb-1 uppercase">Privacy Policy Notice</p>
+                <p>Users may not inquire about any other user's data, payment information, account history, or personal details through this support channel or any other means. All such requests shall be rejected without exception. Suspicious behavior shall be flagged, monitored externally, and permanently recorded on file. Fraudulent or potentially fraudulent activity shall be treated equivalently and may result in immediate account termination.</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* MAIN CONTACT FORM */}
         <Card className="bg-black/40 border border-slate-700 shadow-2xl backdrop-blur-xl rounded-xl overflow-hidden">
           <CardHeader className="border-b border-slate-800 bg-slate-900/50 p-6">

@@ -5,38 +5,32 @@ import { Card, CardContent, Button, Badge, cn } from "@/components/ui/index";
 import { 
   Music, TrendingUp, BarChart3, Plus, Loader2, Activity, Code, Sparkles, 
   Shield, Brain, AlertCircle, Settings, FolderKanban, Users, Calendar as CalendarIcon, 
-  ListTodo, Search, Lock, Trash2, Upload, LineChart, Zap, Crown 
+  ListTodo, Search, Lock, Trash2, Upload, LineChart, Zap, Crown, MessageCircle,
+  Eye, EyeOff, X, Check
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 
 // Imports from our generated widgets
-import { StatsCards, CategoryFilters, RecentAnalyses, TopTracks } from "@/components/dashboard_widgets";
-import DashboardCustomizer from "@/components/dashboard/DashboardCustomizer";
+import { StatsCards, CategoryFilters, RecentAnalyses, TopTracks, AdvancedChartWidget } from "@/components/dashboard_widgets";
+
 import ProjectCard from "@/components/collaboration/ProjectCard";
 import { 
   validateCSP, blockScriptInjection, useMLDataCollector, 
-  useCodeIntegrityProtector, LiveSecurityDisplay, LiveThreatDisplay 
+  useCodeIntegrityProtector
 } from "@/components/shared/SecurityComponents";
-import { NetworkErrorBanner, AILearningBanner } from "@/components/shared/NetworkErrorHandler";
-import SecurityMonitor from "@/components/shared/SecurityMonitor";
-import HolographicBackground from "@/components/shared/HolographicBackground";
+import GlobalAIAssistant from "@/components/shared/GlobalAIAssistant";
+import { SUBSCRIPTION_TIERS, isFeatureLocked, isSubscriptionExpired } from "@/components/shared/subscriptionSystem";
 
-const fetchWithRetry = async (fn, retries = 3, delay = 1000) => {
-  try {
-    return await fn();
-  } catch (err) {
-    if (retries === 0) throw err;
-    const isRateLimit = err.message?.includes('Rate limit') || err.status === 429;
-    const waitTime = isRateLimit ? delay * 2 : delay;
-    console.log(`⚠️ Fetch failed, retrying in ${waitTime}ms... (${retries} retries left)`);
-    await new Promise(r => setTimeout(r, waitTime));
-    return fetchWithRetry(fn, retries - 1, waitTime * 1.5);
-  }
-};
+// Dashboard Background (no particles - particles handled by Layout)
+const DashboardBackground = () => (
+  <div className="fixed inset-0 pointer-events-none -z-40">
+    <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f1a_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f1a_1px,transparent_1px)] bg-[size:30px_30px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+  </div>
+);
 
 export default function DashboardPage() {
   const mlDataCollector = useMLDataCollector();
@@ -51,7 +45,7 @@ export default function DashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [networkError, setNetworkError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
-  const [showCustomizer, setShowCustomizer] = useState(false);
+
   const [dashboardLayout, setDashboardLayout] = useState(null);
   const [projects, setProjects] = useState([]);
   const [pinnedProjects, setPinnedProjects] = useState([]);
@@ -71,6 +65,8 @@ export default function DashboardPage() {
   const [sortBy, setSortBy] = useState('date_desc');
   const [showDate, setShowDate] = useState(true);
   const [compactMode, setCompactMode] = useState(false);
+  const [showAIAssistant, setShowAIAssistant] = useState(false);
+  const [showCustomizeBar, setShowCustomizeBar] = useState(false);
 
   const navigate = useNavigate();
   
@@ -93,22 +89,20 @@ export default function DashboardPage() {
   useEffect(() => {
     const safetyTimeout = setTimeout(() => {
       if (isLoading) {
-        console.warn("⚠️ Dashboard loading timed out - forcing render");
         setIsLoading(false);
-        setNetworkError("Loading timed out. Data simulated.");
+        setNetworkError("Loading timed out.");
       }
-    }, 4000);
+    }, 8000);
     return () => clearTimeout(safetyTimeout);
   }, [isLoading]);
 
   const loadAnalyses = async () => {
     try {
-      console.log('📦 Loading analyses...');
       setNetworkError(null);
 
       const [data, projectsData] = await Promise.all([
-        fetchWithRetry(() => base44.entities.MusicAnalysis.list('-created_date', 50)),
-        fetchWithRetry(() => base44.entities.CollaborationProject.list('-created_date', 10))
+        base44.entities.MusicAnalysis.list('-created_date', 50),
+        base44.entities.CollaborationProject.list('-created_date', 10)
       ]);
       
       const validAnalyses = Array.isArray(data) ? data : [];
@@ -118,7 +112,6 @@ export default function DashboardPage() {
       setDashboardLayout(null);
 
       setPinnedProjects(JSON.parse(localStorage.getItem('pinned_projects') || '[]'));
-      console.log(`✅ Loaded ${validAnalyses.length} analyses`);
 
       mlDataCollector.record('dashboard_analyses_loaded', {
         feature: 'dashboard',
@@ -182,20 +175,38 @@ export default function DashboardPage() {
 
   useEffect(() => {
     let filtered = [...analyses];
+    
+    // Filter by category
     if (selectedCategory !== 'all') {
       filtered = filtered.filter(a => a.analysis_type === selectedCategory);
     }
-    // Sorting logic omitted for brevity in mock, assuming default sort
+    
+    // Sort
+    filtered.sort((a, b) => {
+      switch (sortBy) {
+        case 'date_asc':
+          return new Date(a.created_date) - new Date(b.created_date);
+        case 'name_asc':
+          return (a.track_name || '').localeCompare(b.track_name || '');
+        case 'name_desc':
+          return (b.track_name || '').localeCompare(a.track_name || '');
+        case 'score_desc':
+          return (b.hit_score || 0) - (a.hit_score || 0);
+        case 'score_asc':
+          return (a.hit_score || 0) - (b.hit_score || 0);
+        case 'date_desc':
+        default:
+          return new Date(b.created_date) - new Date(a.created_date);
+      }
+    });
+    
     setFilteredAnalyses(filtered);
   }, [analyses, selectedCategory, sortBy]);
 
   const handleResetStats = async () => {
     if (confirm("⚠️ SYSTEM PURGE: RESET DASHBOARD?")) {
-      setIsLoading(true);
-      await sleep(1000);
       setAnalyses([]);
       setFilteredAnalyses([]);
-      setIsLoading(false);
     }
   };
 
@@ -208,7 +219,6 @@ export default function DashboardPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-cyber-black flex flex-col items-center justify-center p-4 overflow-hidden relative">
-        <HolographicBackground />
         <div className="relative z-10 text-center">
           <div className="w-24 h-24 mb-6 mx-auto relative">
              <div className="absolute inset-0 border-4 border-cyber-panel rounded-full"></div>
@@ -223,174 +233,237 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen pb-12 relative overflow-x-hidden">
-      <HolographicBackground />
-      
-      <NetworkErrorBanner />
-      <AILearningBanner />
-      <SecurityMonitor />
-
-      <div className="container mx-auto px-4 py-8 max-w-7xl relative z-10">
+    <div className="min-h-screen pb-12 relative overflow-x-hidden bg-gradient-to-br from-[#0a0118] via-[#0f0520] to-[#050015]">
+      <DashboardBackground />
+      <div className="w-full px-2 sm:px-3 md:px-4 py-3 sm:py-4 md:py-6 max-w-7xl mx-auto relative z-10">
         
-        {/* Header Section */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-10">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-cyber-gold to-cyber-purple drop-shadow-[0_0_15px_rgba(255,215,0,0.3)] tracking-tighter">
-              NEON<span className="text-white">ANALYTICA</span>
-            </h1>
-            <div className="flex items-center gap-2 mt-2">
-               <div className="h-2 w-2 bg-cyber-gold rounded-full animate-pulse shadow-[0_0_10px_#ffd700]" />
-               <p className="text-slate-400 text-sm font-mono uppercase tracking-widest">
-                 System Online • {user?.full_name || 'Guest'}
-               </p>
+        {/* Header Section - Mobile Optimized */}
+        <div className="flex flex-col gap-3 mb-4 sm:mb-6">
+          <div className="flex items-center justify-between">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-black text-white tracking-tight truncate">
+                NEON<span className="text-cyan-400">ANALYTICA</span>
+              </h1>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <div className="h-1 w-1 sm:h-1.5 sm:w-1.5 bg-cyber-gold rounded-full animate-pulse shrink-0" />
+                <p className="text-slate-400 text-[10px] sm:text-xs font-mono uppercase tracking-wide truncate">
+                  {user?.full_name?.split(' ')[0] || 'Guest'}
+                </p>
+              </div>
             </div>
-          </div>
-          
-          <div className="flex flex-wrap gap-3 w-full sm:w-auto">
-            <Button 
-              variant="destructive" 
-              onClick={handleResetStats} 
-              disabled={analyses.length === 0}
-              className="border-red-600/50"
-            >
-              <Trash2 className="w-4 h-4 mr-2" /> Purge Data
-            </Button>
+            
+            <div className="flex gap-1.5 sm:gap-2 shrink-0">
+              {(() => {
+                const userTier = user?.subscription_tier || SUBSCRIPTION_TIERS.FREE;
+                const paymentVerified = user?.payment_verified === true && user?.identity_verified === true;
+                const subscriptionExpired = isSubscriptionExpired(user);
+                
+                // If subscription expired, treat as free tier
+                const effectiveTier = (userTier !== SUBSCRIPTION_TIERS.FREE && (!paymentVerified || subscriptionExpired)) 
+                  ? SUBSCRIPTION_TIERS.FREE 
+                  : userTier;
+                const customizeLocked = isFeatureLocked(effectiveTier, 'DASHBOARD_ACTIONS');
+                
+                return (
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => {
+                      if (customizeLocked) {
+                        if (subscriptionExpired && userTier !== SUBSCRIPTION_TIERS.FREE) {
+                          alert("🔒 Your subscription has expired. Please renew to access this feature.");
+                        } else {
+                          alert("🔒 Dashboard customization requires a Pro or Premium subscription.");
+                        }
+                        return;
+                      }
+                      setShowCustomizeBar(!showCustomizeBar);
+                    }}
+                    className={`border-cyber-gold/30 text-cyber-gold hover:bg-cyber-gold/10 text-[10px] sm:text-xs h-7 sm:h-8 px-2 sm:px-3 ${customizeLocked ? 'opacity-60' : ''}`}
+                  >
+                    {customizeLocked ? <Lock className="w-3 h-3" /> : <Settings className="w-3 h-3" />}
+                    <span className="hidden sm:inline ml-1">{customizeLocked ? 'Locked' : showCustomizeBar ? 'Done' : 'Settings'}</span>
+                  </Button>
+                );
+              })()}
 
-            <Button variant="outline" className="border-cyber-gold/30 text-cyber-gold hover:bg-cyber-gold/10 hover:border-cyber-gold/60">
-              <Settings className="w-4 h-4 mr-2" /> Config
-            </Button>
-
-            <Button className="bg-cyber-purple hover:bg-cyber-purple/80 text-white shadow-[0_0_20px_rgba(189,0,255,0.3)] border border-white/20">
-              <Plus className="w-4 h-4 mr-2" /> New Scan
-            </Button>
+              <Button 
+                size="sm"
+                onClick={() => navigate(createPageUrl("Analyze"))}
+                className="bg-cyber-purple hover:bg-cyber-purple/80 text-white text-[10px] sm:text-xs h-7 sm:h-8 px-2 sm:px-3"
+              >
+                <Plus className="w-3 h-3" />
+                <span className="hidden xs:inline ml-1">Scan</span>
+              </Button>
+            </div>
           </div>
         </div>
 
-        {/* AI Insight Banner - Gold Theme */}
-        <Card className="mb-8 border-l-4 border-l-cyber-gold border-y-0 border-r-0 bg-gradient-to-r from-cyber-gold/10 to-transparent">
-          <CardContent className="p-4 flex items-center gap-4">
-            <div className="p-2 rounded-lg bg-cyber-gold/20 border border-cyber-gold/40 shadow-[0_0_15px_rgba(255,215,0,0.2)] animate-pulse-fast relative">
-               <div className="absolute inset-0 bg-cyber-gold/30 blur-md rounded-lg"></div>
-               <Crown className="w-6 h-6 text-cyber-gold relative z-10 drop-shadow-[0_0_8px_rgba(255,215,0,0.8)]" />
+        {/* Inline Customize Bar - Mobile Optimized */}
+        {showCustomizeBar && (
+          <div className="mb-3 sm:mb-4 p-2 sm:p-3 md:p-4 bg-black/70 backdrop-blur-md border border-cyber-gold/30 rounded-lg space-y-2 sm:space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-cyber-gold text-[10px] sm:text-xs font-mono uppercase flex items-center gap-1.5">
+                <Settings className="w-3 h-3" /> Controls
+              </span>
+              <Button size="sm" variant="ghost" onClick={() => setShowCustomizeBar(false)} className="h-6 w-6 p-0">
+                <X className="w-3 h-3 text-slate-400" />
+              </Button>
             </div>
-            <div className="flex-1">
-              <p className="text-white font-bold text-sm font-mono tracking-widest uppercase mb-1 flex items-center gap-2">
-                Neural Engine: <span className="text-cyber-gold">GOLD TIER</span>
-              </p>
-              <p className="text-xs text-cyber-gold/70 font-mono">Premium predictive algorithms active. Processing at 99.9% accuracy.</p>
+
+            <div className="flex flex-wrap gap-1 sm:gap-1.5">
+              {[
+                { key: 'stats', label: 'Stats' },
+                { key: 'recent_analyses', label: 'Recent' },
+                { key: 'top_tracks', label: 'Top' },
+                { key: 'quick_actions', label: 'Actions' },
+                { key: 'projects', label: 'Projects' },
+                { key: 'calendar', label: 'Cal' }
+              ].map(widget => (
+                <button
+                  key={widget.key}
+                  onClick={() => setVisibleWidgets(prev => ({ ...prev, [widget.key]: !prev[widget.key] }))}
+                  className={cn(
+                    "px-1.5 sm:px-2 py-1 text-[8px] sm:text-[10px] font-mono uppercase rounded border transition-all flex items-center gap-0.5 sm:gap-1",
+                    visibleWidgets[widget.key] 
+                      ? "bg-cyber-cyan/20 border-cyber-cyan/50 text-cyber-cyan" 
+                      : "bg-black/40 border-white/10 text-slate-500"
+                  )}
+                >
+                  {visibleWidgets[widget.key] ? <Eye className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> : <EyeOff className="w-2.5 h-2.5 sm:w-3 sm:h-3" />}
+                  {widget.label}
+                </button>
+              ))}
             </div>
-          </CardContent>
-        </Card>
 
-        {showCustomizer && <DashboardCustomizer onClose={() => setShowCustomizer(false)} />}
+            <div className="flex flex-wrap gap-1">
+              {['all', 'track', 'rhythm', 'dsp', 'genre'].map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat === 'all' ? 'all' : cat + '_analysis')}
+                  className={cn(
+                    "px-1.5 sm:px-2 py-0.5 sm:py-1 text-[8px] sm:text-[9px] font-mono uppercase rounded border transition-all",
+                    (selectedCategory === cat || selectedCategory === cat + '_analysis')
+                      ? "bg-cyber-cyan/30 border-cyber-cyan/50 text-cyber-cyan" 
+                      : "bg-black/40 border-white/10 text-slate-500"
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+
+
+
+        {/* Main Grid - Responsive */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
           
           {/* Left Column: Stats & Main Content */}
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-8 space-y-3 sm:space-y-4 min-w-0">
             
             {visibleWidgets.stats && <StatsCards analyses={analyses} />}
             
-            {/* Filter Section */}
-            <Card className="border-t border-white/10 shadow-2xl">
-              <CardContent className="p-6">
-                <div className="flex justify-between items-center mb-6">
-                  <h3 className="text-white font-bold text-lg flex items-center gap-2 font-mono uppercase tracking-widest">
-                    <Activity className="w-4 h-4 text-cyber-gold" /> Data Streams
-                  </h3>
-                  <div className="flex gap-2">
-                    <LiveSecurityDisplay />
-                    <LiveThreatDisplay />
-                  </div>
+            {/* Advanced Visualization Widget */}
+            {visibleWidgets.stats && <AdvancedChartWidget analyses={analyses} />}
+
+            {/* Filter Section - Compact on Mobile */}
+            <Card className="border-t border-white/10">
+              <CardContent className="p-2 sm:p-3 md:p-4">
+                <div className="flex items-center gap-2 mb-2 sm:mb-3">
+                  <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyber-gold shrink-0" />
+                  <h3 className="text-white font-bold text-xs sm:text-sm font-mono uppercase truncate">Filters</h3>
                 </div>
                 <CategoryFilters onFilterChange={setSelectedCategory} selectedCategory={selectedCategory} />
               </CardContent>
             </Card>
 
             {visibleWidgets.recent_analyses && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                   <h2 className="text-xl font-black text-white font-mono uppercase tracking-wider flex items-center gap-2">
-                     <ListTodo className="w-5 h-5 text-cyber-purple" /> Recent Scans
-                   </h2>
-                   <Button 
-                     variant="ghost" 
-                     size="sm" 
-                     onClick={() => navigate(createPageUrl('TrackQuery'))}
-                     className="text-xs font-mono text-cyber-cyan hover:text-white hover:bg-cyber-cyan/20"
-                   >
-                     VIEW ALL ANALYSES <TrendingUp className="w-3 h-3 ml-1" />
-                   </Button>
+              <div className="space-y-2 sm:space-y-3">
+                <div className="flex items-center gap-2">
+                  <ListTodo className="w-4 h-4 sm:w-5 sm:h-5 text-cyber-purple shrink-0" />
+                  <h2 className="text-sm sm:text-base md:text-lg font-black text-white font-mono uppercase truncate">Recent Scans</h2>
                 </div>
-                <RecentAnalyses analyses={filteredAnalyses} onViewDetails={(id) => navigate(`${createPageUrl('AnalysisResult')}?id=${id}`)} />
+                <RecentAnalyses 
+                  analyses={filteredAnalyses} 
+                  onViewDetails={(analysis) => navigate(createPageUrl(`AnalysisResult?id=${analysis.id}`))} 
+                />
               </div>
             )}
           </div>
 
           {/* Right Column: Sidebar Widgets */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-4 space-y-3 sm:space-y-4 min-w-0">
             
-            {/* Quick Actions (Holographic Cards) */}
+            {/* Quick Actions - Mobile Optimized */}
             {visibleWidgets.quick_actions && (
-              <div className="grid grid-cols-2 gap-3">
-                {quickActions.map((action, i) => (
-                  <Card key={i} className="group hover:scale-[1.02] cursor-pointer bg-cyber-panel/40 hover:bg-cyber-gold/5 hover:border-cyber-gold/50 transition-all duration-500">
-                    <CardContent className="p-4 flex flex-col items-center text-center justify-center h-32 relative">
-                      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/50 pointer-events-none" />
-                      <div className={cn(
-                        "mb-3 p-3 rounded-xl bg-black/40 border border-white/10 shadow-[0_0_10px_rgba(0,0,0,0.5)] transition-all relative overflow-hidden",
-                        i === 3 ? "group-hover:border-cyber-gold group-hover:shadow-[0_0_15px_rgba(255,215,0,0.3)]" : "group-hover:border-cyber-cyan group-hover:shadow-[0_0_15px_rgba(0,243,255,0.3)]"
-                      )}>
-                        {/* Glow effect behind icon */}
-                        <div className={cn("absolute inset-0 opacity-0 group-hover:opacity-20 blur-md transition-opacity", 
-                          i === 0 ? "bg-cyber-cyan" : i === 1 ? "bg-cyber-purple" : i === 2 ? "bg-cyber-green" : "bg-cyber-gold"
-                        )}></div>
-                        
-                        {i === 0 ? <Upload className="w-6 h-6 text-cyber-cyan drop-shadow-[0_0_5px_rgba(6,182,212,0.8)]" /> : 
-                         i === 1 ? <Activity className="w-6 h-6 text-cyber-purple drop-shadow-[0_0_5px_rgba(168,85,247,0.8)]" /> :
-                         i === 2 ? <Code className="w-6 h-6 text-cyber-green drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]" /> :
-                         <TrendingUp className="w-6 h-6 text-cyber-gold drop-shadow-[0_0_5px_rgba(255,215,0,0.8)]" />}
-                      </div>
-                      <span className="text-[10px] font-bold text-slate-300 font-mono uppercase tracking-widest group-hover:text-white relative z-10">
-                        {action.replace(/_/g, ' ')}
-                      </span>
-                    </CardContent>
-                  </Card>
-                ))}
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                {quickActions.map((action, i) => {
+                  const actionMap = {
+                    'track_analysis': 'Analyze',
+                    'rhythm_analysis': 'AnalyzeRhythm',
+                    'dsp_algorithms': 'DSPAlgorithms',
+                    'genre_hit_predictor': 'GenrePredictor'
+                  };
+                  const labels = ['Track', 'Rhythm', 'DSP', 'Genre'];
+                  return (
+                    <Card 
+                      key={i} 
+                      onClick={() => navigate(createPageUrl(actionMap[action] || "Dashboard"))}
+                      className="group cursor-pointer bg-black/60 border border-white/10 hover:border-cyber-gold/50 transition-all"
+                    >
+                      <CardContent className="p-2 sm:p-3 md:p-4 flex flex-col items-center text-center justify-center h-20 sm:h-24 md:h-28 relative">
+                        <div className="mb-1.5 sm:mb-2 p-2 sm:p-2.5 rounded-lg bg-black/40 border border-white/10">
+                          {i === 0 ? <Upload className="w-4 h-4 sm:w-5 sm:h-5 text-cyber-cyan" /> : 
+                           i === 1 ? <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-cyber-purple" /> :
+                           i === 2 ? <Code className="w-4 h-4 sm:w-5 sm:h-5 text-cyber-green" /> :
+                           <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-cyber-gold" />}
+                        </div>
+                        <span className="text-[8px] sm:text-[9px] md:text-[10px] font-bold text-slate-300 font-mono uppercase truncate w-full">
+                          {labels[i]}
+                        </span>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
             )}
 
             {visibleWidgets.top_tracks && (
-              <Card className="border-cyber-purple/20 shadow-[0_0_20px_-5px_rgba(189,0,255,0.15)]">
-                <CardContent className="p-6">
-                  <h3 className="text-white font-bold text-lg mb-4 flex items-center gap-2 font-mono uppercase tracking-widest">
-                    <TrendingUp className="w-4 h-4 text-cyber-gold" /> Top Hits
+              <Card className="border-cyber-purple/20">
+                <CardContent className="p-3 sm:p-4 md:p-6">
+                  <h3 className="text-white font-bold text-sm sm:text-base mb-2 sm:mb-3 flex items-center gap-1.5 font-mono uppercase">
+                    <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyber-gold shrink-0" /> 
+                    <span className="truncate">Top Hits</span>
                   </h3>
-                  <TopTracks analyses={filteredAnalyses} />
+                  <TopTracks 
+                    analyses={filteredAnalyses} 
+                    onTrackClick={(track) => navigate(createPageUrl(`AnalysisResult?id=${track.id}`))}
+                  />
                 </CardContent>
               </Card>
             )}
 
-            {/* Projects Widget */}
+            {/* Projects Widget - Mobile Optimized */}
             {visibleWidgets.projects && (
-              <Card className="border-l-4 border-l-cyber-green/50">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-white font-bold font-mono uppercase tracking-widest flex items-center gap-2">
-                      <div className="p-1 bg-cyber-green/10 rounded relative">
-                        <div className="absolute inset-0 bg-cyber-green/20 blur-sm rounded opacity-50"></div>
-                        <FolderKanban className="w-4 h-4 text-cyber-green relative z-10 drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]" />
-                      </div> Projects
+              <Card className="border-l-2 sm:border-l-4 border-l-cyber-green/50">
+                <CardContent className="p-3 sm:p-4 md:p-6">
+                  <div className="flex items-center justify-between mb-2 sm:mb-3">
+                    <h3 className="text-white font-bold text-sm sm:text-base font-mono uppercase flex items-center gap-1.5">
+                      <FolderKanban className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyber-green shrink-0" />
+                      <span className="truncate">Projects</span>
                     </h3>
                   </div>
-                  <div className="space-y-3">
+                  <div className="space-y-2 sm:space-y-3">
                     {projects.slice(0, 2).map(project => (
                       <ProjectCard 
                         key={project.id} 
                         project={project} 
-                        onOpen={(p) => navigate(`${createPageUrl('ProjectDetail')}?id=${p.id}`)} 
-                        onPin={()=>{}} 
+                        onOpen={() => navigate(createPageUrl(`ProjectDetail?id=${project.id}`))} 
+                        onPin={() => {}} 
                         isPinned={false} 
                       />
                     ))}
@@ -400,18 +473,16 @@ export default function DashboardPage() {
             )}
 
             {visibleWidgets.calendar && (
-              <Card className="overflow-hidden">
-                <div className="h-1 w-full bg-gradient-to-r from-cyber-cyan via-cyber-gold to-cyber-pink" />
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                     <h3 className="text-white font-bold font-mono uppercase tracking-widest flex items-center gap-2">
-                       <div className="p-1 bg-cyber-gold/10 rounded relative">
-                         <div className="absolute inset-0 bg-cyber-gold/20 blur-sm rounded opacity-50"></div>
-                         <CalendarIcon className="w-4 h-4 text-cyber-gold relative z-10 drop-shadow-[0_0_5px_rgba(255,215,0,0.8)]" />
-                       </div> Schedule
-                     </h3>
+              <Card className="overflow-hidden hidden sm:block">
+                <div className="h-0.5 sm:h-1 w-full bg-gradient-to-r from-cyber-cyan via-cyber-gold to-cyber-purple" />
+                <CardContent className="p-3 sm:p-4 md:p-6">
+                  <div className="flex items-center mb-2 sm:mb-3">
+                    <h3 className="text-white font-bold text-sm sm:text-base font-mono uppercase flex items-center gap-1.5">
+                      <CalendarIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyber-gold shrink-0" />
+                      <span className="truncate">Schedule</span>
+                    </h3>
                   </div>
-                  <CalendarComponent className="bg-black/20 rounded-lg border border-white/5" />
+                  <CalendarComponent className="bg-black/20 rounded-lg border border-white/5 text-xs" />
                 </CardContent>
               </Card>
             )}
@@ -420,6 +491,19 @@ export default function DashboardPage() {
         </div>
 
       </div>
+
+      {/* AI Chatbot FAB - Mobile positioned */}
+      <Button
+        onClick={() => setShowAIAssistant(!showAIAssistant)}
+        className="fixed bottom-20 sm:bottom-24 right-3 sm:right-6 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-cyber-cyan to-cyber-purple shadow-lg border border-white/20"
+      >
+        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+      </Button>
+
+      {/* AI Assistant Modal */}
+      {showAIAssistant && (
+        <GlobalAIAssistant onClose={() => setShowAIAssistant(false)} />
+      )}
     </div>
   );
 }
