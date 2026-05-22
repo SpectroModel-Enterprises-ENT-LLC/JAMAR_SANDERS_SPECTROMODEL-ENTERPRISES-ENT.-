@@ -6,16 +6,7 @@ Patented music analytics and creative intelligence platform integrating machine 
 
 ## Streaming Analytics
 
-
-bash: ![Pipeline]: event not found
-bash: ![Analytics]: event not found
-(.venv) @mkjnhubgy123456789 ➜ /workspaces/SPECTROMODEL-ENTERPRISES-ENT.- (main) $ ## SpectroModel Pipeline
-
-
-
 ## Streaming Analytics
-
-
 
 # Screenshots
 
