@@ -6,8 +6,6 @@ Patented music analytics and creative intelligence platform integrating machine 
 
 ## Streaming Analytics
 
-## Streaming Analytics
-
 # Screenshots
 
 ![Screenshot](media/Screenshot%202026-03-04%20184523.png)
