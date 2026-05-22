@@ -67,8 +67,8 @@ export default function CompanyCopyrightPage() {
   }, []);
 
   return (
-    // CYBERPUNK BASE
-    <div className="min-h-screen bg-[#030014] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-900/0 to-slate-900/0 p-4 md:p-8 pb-8 text-cyan-50 font-sans selection:bg-amber-500/30 selection:text-amber-100">
+    // CYBERPUNK BASE - FULLY RESPONSIVE
+    <div className="min-h-screen bg-[#030014] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-900/0 to-slate-900/0 p-2 sm:p-4 md:p-8 pb-8 text-cyan-50 font-sans selection:bg-amber-500/30 selection:text-amber-100 overflow-x-hidden">
       
       {/* Decorative Grid Overlay */}
       <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none z-0"></div>
@@ -78,29 +78,29 @@ export default function CompanyCopyrightPage() {
         <AILearningBanner />
         
         {/* HEADER */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-6">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-800 pb-4 sm:pb-6 gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => navigate(createPageUrl("Dashboard"))}
-              className="text-amber-400 hover:text-amber-300 hover:bg-amber-950/30 rounded-full transition-all duration-300"
+              className="text-amber-400 hover:text-amber-300 hover:bg-amber-950/30 rounded-full transition-all duration-300 shrink-0"
             >
-              <ArrowLeft className="w-6 h-6" />
+              <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
-            <div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tight flex items-center gap-3">
-                <Copyright className="w-8 h-8 text-amber-500 animate-pulse" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl sm:text-3xl md:text-5xl font-black tracking-tight flex items-center gap-2 sm:gap-3 flex-wrap">
+                <Copyright className="w-6 h-6 sm:w-8 sm:h-8 text-amber-500 animate-pulse shrink-0" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500 break-words">
                   CORPORATE GOVERNANCE
                 </span>
               </h1>
-              <p className="text-slate-400 font-mono text-xs mt-2 uppercase tracking-wider">
-                Intellectual Property • Liability Protocols • User Mandates
+              <p className="text-slate-400 font-mono text-[10px] sm:text-xs mt-1 sm:mt-2 uppercase tracking-wider truncate">
+                IP • Liability • Patents • User Mandates
               </p>
             </div>
           </div>
-          <div className="hidden md:block text-right">
+          <div className="hidden sm:block text-right shrink-0">
              <Badge variant="outline" className="border-amber-500/50 text-amber-400 bg-amber-900/10 font-mono text-[10px] uppercase mb-1">
                 LEGAL BINDING: ACTIVE
             </Badge>
@@ -183,13 +183,25 @@ export default function CompanyCopyrightPage() {
                         <div>
                             <h3 className="text-white font-bold uppercase text-sm mb-2">1.2 Trademarks</h3>
                             <p className="text-slate-400 text-xs font-light leading-relaxed">
-                                <strong>SpectroModel™</strong>, <strong>VibeVision™</strong>, and <strong>SpectroVerse™</strong> are registered trademarks. Unauthorized commercial use triggers immediate legal countermeasures.
+                               <strong>SpectroModel™</strong>, <strong>VibeVision™</strong>, and <strong>SpectroVerse™</strong> are registered trademarks. Unauthorized commercial use triggers immediate legal countermeasures.
                             </p>
-                        </div>
-                    </div>
-                </div>
-             </CardContent>
-          </Card>
+                            </div>
+                            </div>
+
+                            <div className="flex items-start gap-4">
+                            <div className="p-2 bg-amber-900/20 rounded border border-amber-500/30 shrink-0 mt-1">
+                            <FileText className="w-5 h-5 text-amber-400" />
+                            </div>
+                            <div>
+                            <h3 className="text-white font-bold uppercase text-sm mb-2">1.3 Patent Protection</h3>
+                            <p className="text-slate-400 text-xs font-light leading-relaxed">
+                               <strong className="text-amber-200">PATENT PENDING.</strong> The core algorithms, DSP processing methods, AI neural network architectures, hit prediction models, and audio analysis techniques are protected under pending patent applications. Any reproduction, reverse engineering, or derivative work creation without express written authorization is strictly prohibited under U.S. Patent Law (35 U.S.C.) and international treaties.
+                            </p>
+                            </div>
+                            </div>
+                            </div>
+                            </CardContent>
+                            </Card>
 
           {/* Section 2: Liability - RED */}
           <Card className="bg-black/60 border border-red-500/30 backdrop-blur-xl rounded-2xl overflow-hidden">

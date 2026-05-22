@@ -375,13 +375,10 @@ For full legal protection, register with the U.S. Copyright Office.
   };
 
   return (
-    // CYBERPUNK BASE
-    <div className="min-h-screen bg-transparent p-4 md:p-8 pb-8 text-cyan-50 font-sans selection:bg-purple-500/30 selection:text-purple-100">
+    // CYBERPUNK BASE - PURE DARK
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0118] via-[#0f0520] to-[#050015] p-4 md:p-8 pb-8 text-cyan-50 font-sans selection:bg-purple-500/30 selection:text-purple-100">
       
       <div className="relative z-10 max-w-4xl mx-auto space-y-8">
-        <NetworkErrorBanner />
-        <AILearningBanner />
-        <SecurityMonitor />
         <LimitLocker feature="analysis_uploads" featureKey="COPYRIGHT_PROTECTION" user={currentUser} />
 
         {/* HEADER */}
@@ -671,10 +668,10 @@ For full legal protection, register with the U.S. Copyright Office.
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 { name: "U.S. Copyright Office", desc: "Official Federal Registration", url: "https://www.copyright.gov/registration/", color: "text-blue-400", border: "border-blue-500/30" },
+                { name: "USPTO", desc: "Patent & Trademark Office", url: "https://www.uspto.gov/", color: "text-amber-400", border: "border-amber-500/30" },
                 { name: "Music Modernization", desc: "Streaming Royalty Laws", url: "https://www.copyright.gov/music-modernization/", color: "text-purple-400", border: "border-purple-500/30" },
                 { name: "BMI Rights", desc: "Performance Royalties", url: "https://www.bmi.com/", color: "text-green-400", border: "border-green-500/30" },
                 { name: "ASCAP", desc: "Composer Rights", url: "https://www.ascap.com/", color: "text-orange-400", border: "border-orange-500/30" },
-                { name: "Creative Commons", desc: "Open Licensing", url: "https://creativecommons.org/", color: "text-cyan-400", border: "border-cyan-500/30" },
                 { name: "WIPO", desc: "International Treaties", url: "https://www.wipo.int/copyright/en/", color: "text-pink-400", border: "border-pink-500/30" }
               ].map((res, i) => (
                 <a

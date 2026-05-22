@@ -22,20 +22,8 @@ import LiveSecurityDisplay from '@/components/shared/LiveSecurityDisplay';
 import LiveThreatDisplay from '@/components/shared/LiveThreatDisplay';
 import LimitLocker from "@/components/shared/LimitLocker";
 import SecurityMonitor from "@/components/shared/SecurityMonitor";
-import HolographicBackground from "@/components/shared/HolographicBackground";
+import ParticleSystem from "@/components/shared/ParticleSystem";
 import { NetworkErrorBanner, AILearningBanner } from "@/components/shared/NetworkErrorHandler";
-
-const fetchWithRetry = async (fn, retries = 3, delay = 1000) => {
-  try {
-    return await fn();
-  } catch (err) {
-    if (retries === 0) throw err;
-    const isRateLimit = err.message?.includes('Rate limit') || err.status === 429;
-    const waitTime = isRateLimit ? delay * 2 : delay;
-    await new Promise(r => setTimeout(r, waitTime));
-    return fetchWithRetry(fn, retries - 1, waitTime * 1.5);
-  }
-};
 
 const Diagram = ({ type, label, color = "blue" }) => {
   const colorMap = {
@@ -99,13 +87,28 @@ export default function DistributionPromotionPage() {
 
         mlDataCollector.record('distribution_page_visit', { timestamp: Date.now() });
         
-        try {
-          const data = await fetchWithRetry(() => base44.entities.MusicAnalysis.list('-created_date', 50));
-          setAnalyses(data.filter(a => a.status === 'completed' && a.track_name));
-          setNetworkError(null);
-        } catch (err) {
-          console.error("Fetch failed after retries:", err);
-          setNetworkError("Network connection failed or rate limit exceeded.");
+        // Retry logic for robustness against network glitches
+        let attempts = 0;
+        let success = false;
+        let data = [];
+        
+        while (!success && attempts < 3) {
+          try {
+            data = await base44.entities.MusicAnalysis.list('-created_date', 50);
+            success = true;
+            setNetworkError(null);
+          } catch (err) {
+            attempts++;
+            console.warn(`Fetch attempt ${attempts} failed:`, err);
+            if (attempts >= 3) {
+               setNetworkError("Network connection failed. Please check your internet.");
+            }
+            await new Promise(r => setTimeout(r, 1500));
+          }
+        }
+        
+        if (success) {
+           setAnalyses(data.filter(a => a.status === 'completed' && a.track_name));
         }
       } catch (e) {
         console.error("Failed to load analyses", e);
@@ -210,11 +213,10 @@ export default function DistributionPromotionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030014] p-4 md:p-8 pb-24 text-slate-100 font-sans overflow-x-hidden relative">
-      <HolographicBackground />
-      <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none z-[1]"></div>
+    <div className="min-h-screen bg-transparent p-4 md:p-8 pb-24 text-slate-100 font-sans overflow-x-hidden">
+      
+      {/* Cyberpunk Grid Background Removed - Handled by Layout */}
 
-      <div className="relative z-10">
       <LimitLocker feature="distribution" featureKey="DISTRIBUTION" user={currentUser} />
       <NetworkErrorBanner />
       <AILearningBanner />
@@ -537,7 +539,6 @@ export default function DistributionPromotionPage() {
         <SocialMediaLauncher />
         <AIResolver context={{ feature: 'distribution_promotion' }} />
         
-      </div>
       </div>
     </div>
   );

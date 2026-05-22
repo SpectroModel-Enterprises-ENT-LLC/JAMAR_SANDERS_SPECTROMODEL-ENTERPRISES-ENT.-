@@ -150,13 +150,29 @@ export default function LicensingMarketplace({ user }) {
                   <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
                     <SelectValue placeholder="Select genre" />
                   </SelectTrigger>
-                  <SelectContent className="bg-slate-800 border-slate-700">
-                    <SelectItem value="cinematic" className="text-white">Cinematic</SelectItem>
-                    <SelectItem value="electronic" className="text-white">Electronic</SelectItem>
-                    <SelectItem value="pop" className="text-white">Pop</SelectItem>
-                    <SelectItem value="hiphop" className="text-white">Hip-Hop</SelectItem>
-                    <SelectItem value="rock" className="text-white">Rock</SelectItem>
-                    <SelectItem value="ambient" className="text-white">Ambient</SelectItem>
+                  <SelectContent className="bg-white border-slate-300 z-[9999]">
+                    {[
+                      { value: 'cinematic', label: 'Cinematic' },
+                      { value: 'electronic', label: 'Electronic' },
+                      { value: 'pop', label: 'Pop' },
+                      { value: 'hiphop', label: 'Hip-Hop' },
+                      { value: 'rock', label: 'Rock' },
+                      { value: 'ambient', label: 'Ambient' },
+                      { value: 'jazz', label: 'Jazz' },
+                      { value: 'classical', label: 'Classical' },
+                      { value: 'country', label: 'Country' },
+                      { value: 'rnb', label: 'R&B' },
+                      { value: 'latin', label: 'Latin' },
+                      { value: 'kpop', label: 'K-Pop' }
+                    ].map(genre => (
+                      <SelectItem 
+                        key={genre.value} 
+                        value={genre.value} 
+                        className="!text-black !font-bold hover:!bg-purple-100 focus:!bg-purple-100 data-[highlighted]:!bg-purple-100 data-[highlighted]:!text-black cursor-pointer"
+                      >
+                        <span className="text-black font-bold">{genre.label}</span>
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>

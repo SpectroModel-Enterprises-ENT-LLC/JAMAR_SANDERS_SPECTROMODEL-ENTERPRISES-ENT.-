@@ -98,8 +98,8 @@ export default function PrivacyPolicyPage() {
   ];
 
   return (
-    // CYBERPUNK BASE: Deep black background with a hint of purple/blue mesh
-    <div className="min-h-screen bg-[#030014] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-900/0 to-slate-900/0 p-4 md:p-8 pb-8 text-cyan-50 selection:bg-cyan-500/30 selection:text-cyan-100 font-sans">
+    // CYBERPUNK BASE - FULLY RESPONSIVE
+    <div className="min-h-screen bg-[#030014] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-900/0 to-slate-900/0 p-2 sm:p-4 md:p-8 pb-8 text-cyan-50 selection:bg-cyan-500/30 selection:text-cyan-100 font-sans overflow-x-hidden">
       
       {/* Decorative Grid Overlay */}
       <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none z-0"></div>
@@ -108,25 +108,25 @@ export default function PrivacyPolicyPage() {
         
         {/* HEADER */}
         <AILearningBanner />
-        <div className="flex items-center justify-between border-b border-slate-800 pb-8 mt-6">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-800 pb-4 sm:pb-8 mt-4 sm:mt-6 gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => navigate(createPageUrl("Dashboard"))}
-              className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-950/30 rounded-full transition-all duration-300"
+              onClick={() => navigate(createPageUrl("Landing"))}
+              className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-950/30 rounded-full transition-all duration-300 shrink-0"
             >
-              <ArrowLeft className="w-8 h-8" />
+              <ArrowLeft className="w-6 h-6 sm:w-8 sm:h-8" />
             </Button>
-            <div>
-              <h1 className="text-5xl font-black mb-1 tracking-tight">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-purple-500 to-cyan-500 animate-pulse">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl sm:text-3xl md:text-5xl font-black mb-1 tracking-tight">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-purple-500 to-cyan-500">
                   PRIVACY PROTOCOLS
                 </span>
               </h1>
-              <div className="flex gap-4 text-xs font-mono text-slate-400 mt-2">
-                 <span className="bg-slate-900 px-2 py-1 rounded border border-slate-700 text-green-400">ACTIVE: NOV 25, 2025</span>
-                 <span className="bg-slate-900 px-2 py-1 rounded border border-slate-700">DOC ID: SP-PRIV-2025-v2.2</span>
+              <div className="flex flex-wrap gap-2 sm:gap-4 text-[10px] sm:text-xs font-mono text-slate-400 mt-1 sm:mt-2">
+                 <span className="bg-slate-900 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border border-slate-700 text-green-400">NOV 25, 2025</span>
+                 <span className="bg-slate-900 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded border border-slate-700 hidden sm:inline">SP-PRIV-2025-v2.2</span>
               </div>
             </div>
           </div>
@@ -250,14 +250,46 @@ export default function PrivacyPolicyPage() {
           );
         })}
 
-        <div className="text-center pt-12 pb-8 border-t border-slate-800 space-y-6">
-          <p className="uppercase text-red-500 font-mono text-xs max-w-4xl mx-auto leading-relaxed border border-red-900/30 p-4 rounded bg-red-950/10">
+        {/* NAVIGATION FOOTER */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 pt-8 border-t border-slate-800">
+          <Button 
+            variant="outline"
+            onClick={() => navigate(createPageUrl("Landing"))}
+            className="text-cyan-400 border-cyan-500/30 hover:bg-cyan-950/30 text-xs sm:text-sm px-3 sm:px-4"
+          >
+            HOME
+          </Button>
+          <Button 
+            variant="outline"
+            onClick={() => navigate(createPageUrl("Terms"))}
+            className="text-slate-400 border-slate-500/30 hover:bg-slate-950/30 text-xs sm:text-sm px-3 sm:px-4"
+          >
+            TERMS
+          </Button>
+          <Button 
+            variant="outline"
+            onClick={() => navigate(createPageUrl("FAQ"))}
+            className="text-purple-400 border-purple-500/30 hover:bg-purple-950/30 text-xs sm:text-sm px-3 sm:px-4"
+          >
+            FAQ
+          </Button>
+          <Button 
+            variant="outline"
+            onClick={() => navigate(createPageUrl("CompanyCopyright"))}
+            className="text-amber-400 border-amber-500/30 hover:bg-amber-950/30 text-xs sm:text-sm px-3 sm:px-4"
+          >
+            COPYRIGHT
+          </Button>
+        </div>
+
+        <div className="text-center pt-6 sm:pt-8 pb-8 space-y-4 sm:space-y-6 px-2">
+          <p className="uppercase text-red-500 font-mono text-[10px] sm:text-xs max-w-4xl mx-auto leading-relaxed border border-red-900/30 p-3 sm:p-4 rounded bg-red-950/10">
             WARNING: Protect your identity. Do not share personal info with strangers or with anyone. 
-            By reaching this point, you acknowledge that you have reviewed the full extent of the 239.2 with article 1-5 privacy provided above. Master Service Agreement The User agrees that analytical outputs, including but not limited to Hit Scores, Market Fit assessments, and Rhythm Analysis graphs, do not constitute defamation, libel, or slander against the User or the artist. These outputs are automated, objective data visualizations and are not subjective critical reviews. The User waives any right to pursue civil litigation against the Company, Creator, or Employee(s) based on the perceived reputational damage caused by a low algorithmic score or an unfavorable market analysis.
+            By reaching this point, you acknowledge that you have reviewed the full extent of the 239.2 with article 1-5 privacy provided above. Master Service Agreement The User agrees that analytical outputs do not constitute defamation, libel, or slander. The User waives any right to pursue civil litigation against the Company based on algorithmic scores.
           </p>
           <div className="space-y-1">
-             <p className="text-slate-500 font-bold text-sm">© 2025 SpectroModel Inc. All Rights Reserved. | NO AUDITING ALLOWED</p>
-             <p className="text-slate-600 text-xs uppercase tracking-widest">COMPANY OWNS ALL COMPANY'S INTELLECTUAL PROPERTY.</p>
+             <p className="text-slate-500 font-bold text-[10px] sm:text-sm">© 2025 SpectroModel Inc. All Rights Reserved.</p>
+             <p className="text-slate-600 text-[9px] sm:text-xs uppercase tracking-widest">PATENT PENDING • COMPANY OWNS ALL INTELLECTUAL PROPERTY</p>
           </div>
         </div>
       </div>

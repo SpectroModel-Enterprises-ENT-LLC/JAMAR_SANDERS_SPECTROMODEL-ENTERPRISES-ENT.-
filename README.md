@@ -1,30 +1,20 @@
-Patented music analytics and creative intelligence platform integrating machine learning, DSP, predictive modeling, track analysis, Studio Corrector audio optimization, and SpectroVerse multimedia generation tools for next-generation entertainment technology.
+# Base44 App
 
-## Streaming Analytics
 
-# Screenshots
+This app was created automatically by Base44.
+It's a Vite+React app that communicates with the Base44 API.
 
-![Screenshot](media/Screenshot%202026-03-04%20184523.png)
+## Running the app
 
-![Screenshot](media/Screenshot%202026-04-19%20142117.png)
+```bash
+npm install
+npm run dev
+```
 
-![Screenshot](media/Screenshot%202026-04-19%20142139.png)
+## Building the app
 
-![Screenshot](media/Screenshot%202026-05-06%20232743.png)
+```bash
+npm run build
+```
 
-![Screenshot](media/Screenshot%202026-05-06%20233121.png)
-
-![Screenshot](media/Screenshot%202026-05-07%20090322.png)
-
-![Screenshot](media/Screenshot%202026-05-07%20090341.png)
-
-![Screenshot](media/Screenshot%202026-05-08%20132556.png)
-
-![Screenshot](media/Screenshot%202026-05-17%20115737.png)
-
-![Screenshot](media/Screenshot%202026-05-17%20115754.png)
-
-![Screenshot](media/Screenshot%202026-05-17%20115808.png)
-
-![Screenshot](media/Screenshot%202026-05-18%20232305.png)
-
+For more information and support, please contact Base44 support at app@base44.com.
