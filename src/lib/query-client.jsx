@@ -2,5 +2,4 @@ import { QueryClient } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
 
-export default queryClient;
-export { queryClient };
+export const queryClientInstance = new QueryClient()

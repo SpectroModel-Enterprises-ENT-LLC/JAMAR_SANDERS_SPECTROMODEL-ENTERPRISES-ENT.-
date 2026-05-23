@@ -1,4 +1,4 @@
- source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
+
 export * from "./accordion";
 export * from "./alert";
 export * from "./alert-dialog";
