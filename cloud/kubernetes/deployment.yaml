@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spectromodel-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: spectromodel
+  template:
+    metadata:
+      labels:
+        app: spectromodel
+    spec:
+      containers:
+      - name: spectromodel
+        image: spectromodel:latest
+        ports:
+        - containerPort: 3000
