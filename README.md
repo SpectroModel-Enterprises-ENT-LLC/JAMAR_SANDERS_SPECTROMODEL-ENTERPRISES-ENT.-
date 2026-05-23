@@ -145,6 +145,7 @@ sentiment = TextBlob(lyrics).sentiment.polarity  # Polarity ranges from -1 to 1
 from sklearn.feature_extraction.text import CountVectorizer
 vectorizer = CountVectorizer(ngram_range=(2,2))  # Bigrams
 ngrams = vectorizer.fit_transform(lyrics)
+ source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 
 
 
