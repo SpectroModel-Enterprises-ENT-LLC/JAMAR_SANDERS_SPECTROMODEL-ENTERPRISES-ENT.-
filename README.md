@@ -1969,7 +1969,9 @@ For more information and support, please contact spectromodelent@gmail.com
 # SpectroModel Enterprises (ENT.)
 
 # SpectroModel Enterprises (ENT.)
-![SpectroModel Logo](media/visualizations/SpectroModel__Logo.jpeg)
+# SpectroModel Enterprises (ENT.)
+
+![SpectroModel Logo](media/visualizations/SpectroModel_Logo.jpeg)
 
 ![SpectroModel Enterprise Architecture](media/visualizations/SpectroModel-Architecture.png)
 
