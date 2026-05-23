@@ -1,3 +1,4 @@
+<<<<<<< HEAD
  source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 
  
@@ -15,6 +16,10 @@ His long-term vision centers around building scalable intelligent platforms that
 
 
 5/22/2026 Completion Date
+=======
+nano README.md source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
+Jamar Sanders 5/22/2026 Completion Date
+>>>>>>> 9e5d9287 (Add headshot image to README)
 
 Patented Hit Song Prediction Model Procedure
 
@@ -1984,6 +1989,9 @@ For more information and support, please contact spectromodelent@gmail.com
 ![Screenshot](media/visualizations/Screenshot%202026-05-22%20202646.png)
 
 ![SpectroModel Logo](./media/visualizations/SpectroModel__Logo.jpeg)
+
+![Jamar Sanders Headshot](./media/visualizations/Headshot.jpg)
+
 AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, and enterprise-scale creative technology platform.
 
 # Dashboard & Analytics
