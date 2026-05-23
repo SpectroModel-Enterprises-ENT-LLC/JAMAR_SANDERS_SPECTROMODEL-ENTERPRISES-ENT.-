@@ -1943,7 +1943,7 @@ For more information and support, please contact spectromodelent@gmail.com
 
 /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/image-1.png
 
-/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/image.png
+
 
 /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-03-04 184523.png
 
