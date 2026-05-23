@@ -1,16 +1,36 @@
 import React, { useState, useEffect } from 'react';
 import { Clock } from 'lucide-react';
 
-export default function LiveClock({ timezone, showDate = true, className = "" }) {
+export default function LiveClock({ timezone: propTimezone, showDate = true, className = "" }) {
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [userTimezone, setUserTimezone] = useState(propTimezone);
 
   useEffect(() => {
+    // Load user's saved timezone from localStorage if not provided via prop
+    const savedTimezone = localStorage.getItem('spectromodel_timezone');
+    if (savedTimezone && !propTimezone) {
+      setUserTimezone(savedTimezone);
+    } else if (propTimezone) {
+      setUserTimezone(propTimezone);
+    }
+
     const timer = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
 
-    return () => clearInterval(timer);
-  }, []);
+    // Listen for timezone changes
+    const handleStorage = (e) => {
+      if (e.key === 'spectromodel_timezone') {
+        setUserTimezone(e.newValue);
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, [propTimezone]);
 
   const formatTime = (date, tz) => {
     try {
@@ -56,7 +76,7 @@ export default function LiveClock({ timezone, showDate = true, className = "" })
     }
   };
 
-  const { time, date } = formatTime(currentTime, timezone);
+  const { time, date } = formatTime(currentTime, userTimezone);
 
   return (
     <div className={`flex items-center gap-2 ${className} select-text`}>

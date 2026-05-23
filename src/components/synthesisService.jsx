@@ -1,75 +1,7 @@
 // NEUROSONIC DSP SYNTHESIS ENGINE
 // Replaces external AI with local, real-time formant synthesis
 
-/**
- * Analyzes a buffer to extract basic vocal characteristics (Pitch, Brightness)
- * used to seed the synthesizer.
- */
-export const analyzeAudioCharacteristics = (buffer) => {
-  const data = buffer.getChannelData(0);
-  const sampleRate = buffer.sampleRate;
-  
-  // 1. Find the loudest segment (approx. 100ms) to analyze, assuming it's a vocal peak
-  let maxRMS = 0;
-  let bestOffset = 0;
-  const windowSize = 4096;
-  const step = 4096; // Skip through file for speed
-  
-  for(let i = 0; i < data.length - windowSize; i += step) {
-    let sum = 0;
-    for(let j = 0; j < windowSize; j++) {
-      sum += data[i+j] * data[i+j];
-    }
-    const rms = Math.sqrt(sum / windowSize);
-    if(rms > maxRMS) {
-      maxRMS = rms;
-      bestOffset = i;
-    }
-  }
-  
-  const segment = data.slice(bestOffset, bestOffset + windowSize);
-  
-  // 2. Pitch Detection (Autocorrelation)
-  // Search range: 80Hz to 400Hz (Typical human vocal range)
-  const minLag = Math.floor(sampleRate / 400);
-  const maxLag = Math.floor(sampleRate / 80);
-  
-  let bestLag = 0;
-  let maxCorr = -1;
-  
-  for(let lag = minLag; lag <= maxLag; lag++) {
-    let corr = 0;
-    for(let i = 0; i < segment.length - lag; i++) {
-      corr += segment[i] * segment[i + lag];
-    }
-    // Normalize correlation
-    if(corr > maxCorr) {
-      maxCorr = corr;
-      bestLag = lag;
-    }
-  }
-  
-  const detectedPitch = bestLag > 0 ? sampleRate / bestLag : 180;
-  
-  // 3. Brightness (Zero Crossing Rate)
-  let zeroCrossings = 0;
-  for(let i = 1; i < segment.length; i++) {
-    if((segment[i] >= 0 && segment[i-1] < 0) || (segment[i] < 0 && segment[i-1] >= 0)) {
-      zeroCrossings++;
-    }
-  }
-  // ZCR of 0.1 is roughly 2.2kHz at 44.1k. 0.0-0.3 is a reasonable range for voiced audio.
-  // Normalize to 0-1 for internal use (clamped)
-  const rawBrightness = zeroCrossings / segment.length; 
-  const brightness = Math.min(1.0, rawBrightness * 4); 
-  
-  return { pitch: detectedPitch, brightness };
-};
-
-export const generateVocalSyllable = async (
-  text,
-  characteristics
-) => {
+export const generateVocalSyllable = async (text) => {
   const sampleRate = 44100;
   // Dynamic duration: consonants are short, vowels slightly longer
   const duration = Math.min(0.8, Math.max(0.2, text.length * 0.15)); 
@@ -77,10 +9,6 @@ export const generateVocalSyllable = async (
 
   const out = ctx.destination;
   const phoneme = text.toLowerCase().trim();
-
-  // Use analyzed characteristics or defaults
-  const baseFreq = characteristics?.pitch || 180; 
-  const brightnessFactor = characteristics?.brightness || 0.5;
 
   // --- DSP PRIMITIVES ---
 
@@ -107,10 +35,7 @@ export const generateVocalSyllable = async (
     
     const filter = ctx.createBiquadFilter();
     filter.type = type;
-    
-    // Modulate filter freq based on brightness (brighter voice = higher/sharper consonants)
-    const modFreq = filterFreq * (0.8 + (brightnessFactor * 0.4)); 
-    filter.frequency.value = modFreq;
+    filter.frequency.value = filterFreq;
     filter.Q.value = Q;
     
     noise.connect(filter);
@@ -122,21 +47,18 @@ export const generateVocalSyllable = async (
   const createVowelTone = (f1, f2, f3) => {
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth'; // Rich harmonics for filtering
-    osc.frequency.value = baseFreq; // Use detected pitch
-
-    // Shift formants slightly based on brightness (brighter usually means slightly higher resonances)
-    const formantShift = 1.0 + (brightnessFactor * 0.1);
+    osc.frequency.value = 180; // Fundamental pitch (approximate avg male/female low range)
 
     // Formant 1
     const filter1 = ctx.createBiquadFilter();
     filter1.type = 'bandpass';
-    filter1.frequency.value = f1 * formantShift;
+    filter1.frequency.value = f1;
     filter1.Q.value = 5.0;
 
     // Formant 2
     const filter2 = ctx.createBiquadFilter();
     filter2.type = 'bandpass';
-    filter2.frequency.value = f2 * formantShift;
+    filter2.frequency.value = f2;
     filter2.Q.value = 6.0;
 
     const gain = ctx.createGain();
@@ -150,7 +72,7 @@ export const generateVocalSyllable = async (
     if (f3) {
       const filter3 = ctx.createBiquadFilter();
       filter3.type = 'bandpass';
-      filter3.frequency.value = f3 * formantShift;
+      filter3.frequency.value = f3;
       filter3.Q.value = 5.0;
       osc.connect(filter3);
       filter3.connect(gain);

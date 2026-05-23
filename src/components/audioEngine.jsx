@@ -1,12 +1,9 @@
-import { ProcessingStage } from './types';
+import { ProcessingStage } from './sibilanceTypes';
 
 /**
  * NEUROSONIC AUDIO ENGINE
  * Implements Zero-Iteration Static Removal and Spectral Sibilance Processing.
  */
-
-// --- UTILITY: Zero-Iteration Static Prevention ---
-// Ensures 32-bit float precision throughout the entire chain.
 
 export const createOfflineContext = (sampleRate, length) => {
   const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -19,7 +16,6 @@ export const decodeAudio = async (ctx, arrayBuffer) => {
 
 /**
  * Calculates the Root Mean Square (RMS) amplitude of a buffer segment.
- * Used to match the volume of inserted syllables to the artist's track.
  */
 const getRMS = (channelData, start, length) => {
   let sum = 0;
@@ -34,15 +30,8 @@ const getRMS = (channelData, start, length) => {
 
 /**
  * SPECTRAL MATCHING ALGORITHM
- * Analyzes the frequency content of the artist's voice around the missing syllable
- * and applies a basic EQ to the generated syllable.
  */
-const applySpectralMatch = (
-  ctx, 
-  sourceNode, 
-  targetBuffer, 
-  insertionTime
-) => {
+const applySpectralMatch = (ctx, sourceNode, targetBuffer, insertionTime) => {
   const sampleRate = targetBuffer.sampleRate;
   const analysisWindow = Math.floor(sampleRate * 0.1); // 100ms
   const startFrame = Math.floor(insertionTime * sampleRate);
@@ -70,7 +59,6 @@ const applySpectralMatch = (
   const lowShelf = ctx.createBiquadFilter();
   lowShelf.type = 'lowshelf';
   lowShelf.frequency.value = 250;
-  // If brightness is very high, assume less low end body, and vice versa (rudimentary)
   lowShelf.gain.value = brightnessRatio > 0.8 ? -4 : 2;
 
   sourceNode.connect(highShelf);
@@ -84,7 +72,6 @@ const applySpectralMatch = (
 export const processAudioTrack = async (
   originalBuffer,
   syllableCorrections,
-  sibilanceEvents,
   syllableBuffers, 
   params,
   onProgress
@@ -101,29 +88,11 @@ export const processAudioTrack = async (
   if (onProgress) onProgress(ProcessingStage.DE_ESSING);
   
   const compressor = ctx.createDynamicsCompressor();
-  
-  // Initial Global Threshold
-  compressor.threshold.setValueAtTime(params.sibilanceThreshold, 0);
+  compressor.threshold.value = params.sibilanceThreshold;
   compressor.knee.value = 10;
   compressor.ratio.value = 20; 
   compressor.attack.value = 0.002; 
   compressor.release.value = 0.050; 
-
-  // Automate Threshold for Targeted Sibilance Events
-  // We dip the threshold significantly lower at marked spots to force compression
-  sibilanceEvents.forEach(event => {
-    const startTime = Math.max(0, event.timestamp - 0.15); // Start ramping down before
-    const peakTime = event.timestamp;
-    const endTime = Math.min(length / sampleRate, event.timestamp + 0.15); // Ramp back up after
-    
-    // Aggressive target: 12dB lower than global setting to ensure catch
-    const aggressiveThreshold = Math.max(-60, params.sibilanceThreshold - 12); 
-    
-    // Automation Curve
-    compressor.threshold.setValueAtTime(params.sibilanceThreshold, startTime);
-    compressor.threshold.linearRampToValueAtTime(aggressiveThreshold, peakTime);
-    compressor.threshold.linearRampToValueAtTime(params.sibilanceThreshold, endTime);
-  });
 
   const highPass = ctx.createBiquadFilter();
   highPass.type = 'highpass';
