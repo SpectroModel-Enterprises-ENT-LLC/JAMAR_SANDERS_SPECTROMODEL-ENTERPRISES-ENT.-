@@ -197,7 +197,7 @@ This guide should allow you to complete the project successfully with minimal er
 
 Create music and songs and load it into the hit song prediction model and get a percentage and approximation of my accuracy and precision to determine how close my song is to a global smash. Take the advice of the computer and continue to edit and reupload until it matches 100%. Use melodies and harmonies for this more often. 
 
-Figure 1 DSP Syllable Sync Processor Pipeline
+1. DSP Syllable Sync Processor Pipeline
 Step 1 User Interface & Input
 The pipeline begins with:
 audio uploads
@@ -245,7 +245,7 @@ downloadable exports
 playback systems.
 
 
-Figure 2 Procedural Visualization Pipeline
+2. Procedural Visualization Pipeline
 Step 1 User Input & Tools
 The system begins with:
 text prompts
@@ -278,7 +278,7 @@ visualization previews
 downloadable assets.
 
 
-Figure 3 AI Genre Mastering Engine
+3. AI Genre Mastering Engine
 Step 1 Audio Input
 The mastering engine receives:
 uploaded audio
@@ -313,7 +313,7 @@ mastering reports
 playback systems.
 
 
-Figure 4 Zero-Iteration Advanced Mixing Tools
+4.  Zero-Iteration Advanced Mixing Tools
 Step 1 AI Performance Profiler
 The system initializes:
 AI profiling
@@ -350,7 +350,7 @@ mastering exports
 downloadable URLs.
 
 
-Figure 5 Advanced Vocal Isolator
+5.  Advanced Vocal Isolator
 Step 1 React Component Initialization
 The system initializes:
 React props
@@ -385,7 +385,7 @@ export preparation
 downloadable media.
 
 
-Figure 6 AI Performance Monitoring
+6.  AI Performance Monitoring
 Step 1 Monitoring Initialization
 The profiler initializes:
 performance statistics
@@ -418,7 +418,7 @@ activity summaries
 optimization interfaces.
 
 
-Figure 7 AI Scene Director Component
+ 7. AI Scene Director Component
 Step 1 User Inputs & Props
 The system receives:
 scene data
@@ -453,7 +453,7 @@ UI updates
 scene optimization states.
 
 
-Figure 8 Advanced Analytics Page
+ 8. Advanced Analytics Page
 Step 1 Navigation & Hooks
 The analytics system initializes:
 navigation hooks
@@ -488,7 +488,7 @@ analytics updates
 state synchronization.
 
 
-Figure 9 Advanced Video Editor
+9.  Advanced Video Editor
 Step 1 Video Input
 The editor receives:
 uploaded video files
@@ -524,7 +524,7 @@ downloadable videos
 rendered previews.
 
 
-Figure 10 Analysis Progress Component
+ 10. Analysis Progress Component
 Step 1 Parent Data Source
 The system initializes:
 progress states
@@ -559,7 +559,7 @@ contextual guidance
 UI feedback.
 
 
-Figure 11 Analysis Message Component
+11.  Analysis Message Component
 Step 1 Page Load Initialization
 The system begins with:
 page loading
@@ -591,7 +591,7 @@ rendered components
 user navigation
 processing completion states.
 
-Figure 12 Analysis Results Component
+12.  Analysis Results Component
 Step 1 Analysis Function Initialization
 The analysis engine initializes:
 analysis objects
@@ -626,7 +626,7 @@ recommendation systems
 performance analysis
 rendered metrics.
 
-Figure 13 Analyze Page Component
+13. Analyze Page Component
 Step 1 State Initialization
 The React component initializes:
 file states
@@ -663,7 +663,7 @@ threat displays
 live security cards
 rendered analysis dashboards.
 
-Figure 14 Hybrid AI Processing System
+14. Hybrid AI Processing System
 Step 1 User Prompt Input
 The system receives:
 user prompts
@@ -696,7 +696,7 @@ analysis reports
 AI-generated summaries.
 
 
-Figure 15 DSP Rhythm Analysis Flow
+15. DSP Rhythm Analysis Flow
 Step 1 Raw Audio Input
 The DSP engine initializes:
 uploaded audio
@@ -730,7 +730,7 @@ rhythm reports
 synchronized analysis results.
 
 
-Figure 16 Analysis Progress Manager
+16.  Analysis Progress Manager
 Step 1 Initialization
 The system initializes:
 clients
@@ -767,7 +767,7 @@ analysis summaries
 rendered dashboards.
 
 
-Figure 17 Audio Conversion Pipeline
+ 17. Audio Conversion Pipeline
 Step 1 File Input
 The conversion system initializes:
 uploaded files
@@ -801,7 +801,7 @@ rendered previews
 processed media outputs.
 
 
-Figure 18 Audio Feature Extractor
+18. Audio Feature Extractor
 Step 1 Audio Buffer Initialization
 The feature extractor initializes:
 uploaded audio
@@ -836,7 +836,7 @@ rendered UI updates
 extracted feature rendering.
 
 
-Figure 19 Audio Restoration Tools
+19.  Audio Restoration Tools
 Step 1 Hook Initialization
 The system initializes:
 React hooks
@@ -871,7 +871,7 @@ processed waveform buffers
 playback systems.
 
 
-Figure 20 Web Audio API Synthesizer
+20.  Web Audio API Synthesizer
 Step 1 Audio Engine Initialization
 The synthesizer initializes:
 audio contexts
@@ -906,7 +906,321 @@ browser-generated sound
 synthesized outputs.
 
 
-Figure 30 Beat Synchronization Engine
+21.  Auto-Saving Monitor Component
+Step 1 Application Window Listener
+The monitoring system initializes:
+browser event listeners
+unload detection
+visibility tracking
+autosave monitoring.
+Step 2 Hook & State Initialization
+The React component initializes:
+event listeners
+save handlers
+autosave states
+error messaging systems.
+Step 3 Alert Rendering Logic
+The UI layer evaluates:
+alert conditions
+warning triggers
+unsaved changes
+save notifications.
+Step 4 Autosave Notifications
+The rendering system displays:
+alert dialogs
+save warnings
+browser prompts
+autosave messages.
+Step 5 External Browser Actions
+The processed outputs route into:
+browser unload prevention
+autosave triggers
+external action routing
+protected session handling.
+
+
+
+
+22.  Avatar 3D Renderer
+Step 1 Component State Initialization
+The rendering engine initializes:
+animation states
+rendering states
+camera references
+lighting systems
+Three.js canvas states.
+Step 2  Three.js Scene Setup
+The rendering pipeline performs:
+camera initialization
+scene construction
+light setup
+mesh preparation
+environment rendering.
+Step 3 Advanced Loop Execution
+The animation system performs:
+requestAnimationFrame loops
+FPS updates
+motion synchronization
+rendering updates.
+Step 4 Event Listener Synchronization
+The UI engine handles:
+resize events
+quality adjustments
+user interactions
+rendering controls.
+Step 5 Rendered Avatar Output
+The rendered outputs include:
+Three.js canvases
+avatar rendering
+overlays
+performance statistics
+AI avatar data.
+
+
+23. Avatar Customizer
+Step 1 State Management
+The customization engine initializes:
+avatar states
+clothing states
+preview states
+quality states
+AI suggestion states.
+Step 2 User Interface Controls
+The customization UI renders:
+tabs
+sliders
+dropdowns
+color pickers
+avatar controls
+customization panels.
+Step 3 AI Suggestion Integration
+The AI engine generates:
+customization suggestions
+optimization systems
+AI appearance recommendations
+adaptive avatar styling.
+Step 4 API Synchronization
+The persistence layer performs:
+synchronization
+avatar saving
+AI API requests
+telemetry updates.
+Step 5 Avatar Export & Save
+The final outputs route into:
+avatar saves
+rendered previews
+synchronized user avatars
+exported customization states.
+
+
+24. Procedural Scene Generator
+Step 1 Parameter Initialization
+The procedural system initializes:
+geometry settings
+shader settings
+random seeds
+rendering parameters
+procedural controls.
+Step 2 Procedural Generation Logic
+The rendering engine performs:
+geometry creation
+procedural terrain generation
+object spawning
+environmental logic
+world construction.
+Step 3 Canvas Rendering
+The graphics pipeline renders:
+HTML canvas objects
+procedural environments
+scene composition
+graphics rendering.
+Step 4 AI & Metrics Logging
+The analytics layer performs:
+procedural metrics logging
+AI optimization
+render scoring
+environment tracking.
+Step 5 Export Systems
+The generated outputs route into:
+PNG exports
+rendered environments
+downloadable scenes
+procedural world outputs.
+
+
+25. Browser Video Renderer
+Step 1WebGL Initialization
+The rendering engine initializes:
+WebGL contexts
+MediaRecorder systems
+rendering states
+frame loops
+video rendering systems.
+Step 2 Frame Rendering
+The graphics pipeline performs:
+frame rendering
+texture updates
+timeline synchronization
+animation rendering.
+Step 3 Canvas Composition
+The rendering engine composes:
+WebGL canvases
+layered effects
+visual textures
+frame buffers.
+Step 4 Video Encoding
+The browser export system performs:
+MediaRecorder encoding
+Blob generation
+MP4 creation
+frame capture.
+Step 5 Download Pipeline
+The rendered outputs route into:
+downloadable videos
+encoded exports
+rendered previews
+synchronized video outputs.
+
+
+
+26. React Security & Rendering Flow
+Step 1 React Application Initialization
+The frontend initializes:
+page routing
+live threat systems
+React rendering
+protected sessions
+analytics systems.
+Step 2 User Click Handlers
+The interaction layer performs:
+click listeners
+button execution
+navigation routing
+protected interactions.
+Step 3 External Service Integration
+The orchestration layer synchronizes:
+authentication
+ML collection services
+external APIs
+threat monitoring systems.
+Step 4 Render Logic
+The rendering engine displays:
+headers
+image assets
+threat displays
+card systems
+protected render states.
+Step 5 Browser Rendering
+The processed outputs render into:
+secured interfaces
+protected dashboards
+synchronized browser pages
+AI-enhanced rendering systems.
+
+
+27. Media Recording & Export System
+Step 1 State Initialization
+The recording engine initializes:
+recording states
+canvas references
+MediaRecorder systems
+video playback states.
+Step 2 Camera & Canvas Synchronization
+The rendering system performs:
+canvas rendering
+camera routing
+texture synchronization
+graphics updates.
+Step 3 Media Processing
+The browser pipeline performs:
+frame capture
+audio synchronization
+MediaRecorder processing
+rendering updates.
+Step 4 Blob & File Creation
+The export system generates:
+Blob objects
+downloadable media
+rendered file objects
+export URLs.
+Step 5 Final Download Rendering
+The outputs route into:
+downloadable videos
+exported renders
+synchronized previews
+processed media outputs.
+
+
+28. Adaptive Music Intelligence Engine
+Step 1 Audio Input & Frame Buffering
+The DSP engine initializes:
+uploaded audio
+frame buffers
+adaptive preprocessing
+waveform extraction.
+Step 2 DSP Feature Extraction
+The processing chain performs:
+FFT analysis
+spectral extraction
+transient analysis
+adaptive music intelligence processing.
+Step 3 Dynamic AI Processing
+The AI engine performs:
+recommendation routing
+neural processing
+pattern analysis
+adaptive genre detection
+intelligent classification.
+Step 4 Confidence Analysis
+The analytics engine evaluates:
+confidence scores
+quality analysis
+anomaly detection
+prediction accuracy.
+Step 5 Analytics Report Output
+The processed outputs route into:
+analytics reports
+adaptive recommendation systems
+AI dashboards
+rendered prediction systems.
+
+
+29. Visual Music Analysis System
+Step 1 Media Input Initialization
+The analysis engine initializes:
+uploaded videos
+uploaded images
+waveform extraction
+analysis preparation.
+Step 2 AI Scene Analysis
+The AI system performs:
+image classification
+visual scoring
+aesthetic analysis
+scene understanding
+media evaluation.
+Step 3 State Changes & Rendering
+The rendering system performs:
+state updates
+analysis cards
+visual score rendering
+UI synchronization.
+Step 4 Audio & Feature Analysis
+The DSP engine calculates:
+waveform features
+spectral analysis
+audio scoring
+ML metrics
+synchronized processing.
+Step 5 Analysis Dashboard Output
+The rendered outputs include:
+visual analysis cards
+audio metrics
+recommendation systems
+synchronized dashboards.
+
+
+30. Beat Synchronization Engine
 Step 1 Audio Input Initialization
 The synchronization engine initializes:
 uploaded audio
@@ -943,7 +1257,7 @@ rendered rhythm dashboards
 downloadable timing data.
 
 
-Figure 31 Cyberpunk Dashboard Rendering System
+31. Cyberpunk Dashboard Rendering System
 Step 1 Dashboard Initialization
 The rendering engine initializes:
 cyberpunk themes
@@ -980,7 +1294,7 @@ cyberpunk overlays
 synchronized browser UIs.
 
 
-Figure 32 Neural Music Classification Engine
+32. Neural Music Classification Engine
 Step 1 Dataset Initialization
 The ML system initializes:
 uploaded datasets
@@ -1016,7 +1330,7 @@ prediction systems
 rendered analytics results.
 
 
-Figure 33 SpectroVerse Metaverse Engine
+33. SpectroVerse Metaverse Engine
 Step 1 Metaverse Initialization
 The rendering system initializes:
 Three.js scenes
@@ -1052,7 +1366,7 @@ synchronized worlds
 browser-rendered experiences.
 
 
-Figure 34 Lyric Intelligence Pipeline
+34. Lyric Intelligence Pipeline
 Step 1 Text Input Initialization
 The NLP engine initializes:
 lyric inputs
@@ -1088,7 +1402,7 @@ thematic analysis cards
 recommendation interfaces.
 
 
-Figure 35 Streaming Analytics Engine
+35. Streaming Analytics Engine
 Step 1 Telemetry Collection
 The analytics engine initializes:
 streaming metrics
@@ -1125,7 +1439,7 @@ downloadable dashboards
 synchronized metrics.
 
 
-Figure 36 AI Video Composition Engine
+36. AI Video Composition Engine
 Step 1 Prompt & Media Input
 The composition engine initializes:
 text prompts
@@ -1162,10 +1476,10 @@ browser playback systems
 rendered compositions.
 
 
-Figure 37 Secure Authentication Infrastructure
+37. Secure Authentication Infrastructure
 Step 1 Authentication Initialization
 The security layer initializes:
-Base44 authentication
+authentication
 protected sessions
 login states
 token systems
@@ -1200,7 +1514,7 @@ synchronized user systems.
 
 
 
-Figure 38 Sheet Music Rendering Pipeline
+38.  Sheet Music Rendering Pipeline
 Step 1 Composition Initialization
 The notation engine initializes:
 melody states
@@ -1237,7 +1551,7 @@ rendered composition previews
 synchronized music exports.
 
 
-Figure 39 Subscription System Infrastructure
+39.  Subscription System Infrastructure
 Step 1 Subscription Initialization
 The billing system initializes:
 subscription states
@@ -1273,7 +1587,7 @@ account analytics
 synchronized access systems.
 
 
-Figure 40 Threat Detection & Security Pipeline
+40.  Threat Detection & Security Pipeline
 Step 1 Monitoring Initialization
 The security engine initializes:
 CSP monitoring
@@ -1309,7 +1623,7 @@ warning interfaces
 synchronized security analytics.
 
 
-Figure 41 Collaboration Workspace System
+41. Collaboration Workspace System
 Step 1 Workspace Initialization
 The collaboration engine initializes:
 shared states
@@ -1344,7 +1658,7 @@ session restoration
 synchronized collaborative workspaces.
 
 
-Figure 42 ML Recommendation Pipeline
+42. ML Recommendation Pipeline
 Step 1 Dataset Collection
 The ML system initializes:
 engagement datasets
@@ -1381,7 +1695,7 @@ predictive systems
 synchronized analytics interfaces.
 
 
-Figure 43 Metaverse Avatar Synchronization
+43. Metaverse Avatar Synchronization
 Step 1 Avatar Initialization
 The rendering engine initializes:
 avatar meshes
@@ -1417,7 +1731,7 @@ interactive avatar systems
 browser-rendered worlds.
 
 
-Figure 44 AI Marketing Intelligence Engine
+44. AI Marketing Intelligence Engine
 Step 1 Analytics Dataset Initialization
 The analytics engine initializes:
 marketing datasets
@@ -1454,7 +1768,7 @@ downloadable analytics
 synchronized business dashboards.
 
 
-Figure 45 AI Hit Prediction Engine
+45. AI Hit Prediction Engine
 Step 1 Audio File Input
 The prediction engine initializes:
 uploaded audio files
@@ -1493,7 +1807,7 @@ predictive analytics dashboards
 rendered AI prediction outputs.
 
 
-Figure 46 VibeVisionGenerator AI Video Pipeline
+46. VibeVisionGenerator AI Video Pipeline
 Step 1 User Prompt Initialization
 The AI video system initializes:
 user prompts
@@ -1532,7 +1846,7 @@ synchronized browser playback systems
 downloadable AI video outputs.
 
 
-Figure 47 Video Mathematical Comparison Engine
+47. Video Mathematical Comparison Engine
 Step 1 Comparison Input Initialization
 The comparison engine initializes:
 external comparison props
@@ -1570,7 +1884,7 @@ synchronized evaluation dashboards
 rendered analytics outputs.
 
 
-Figure 48 Zero Iteration Mastering Engine
+48. Zero Iteration Mastering Engine
 Step 1 Audio File Input
 The mastering engine initializes:
 uploaded audio files
@@ -1607,8 +1921,6 @@ processed mastering reports
 downloadable mastered audio
 synchronized export workflows
 finalized mastering outputs.
-
-
 
 
 ## Running the app
