@@ -1969,5 +1969,4 @@ For more information and support, please contact spectromodelent@gmail.com
 
 
 ## Technical Line Drawings
-
-/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/Screenshot 2026-05-22 202646.png
+![SpectroModel Enterprise Architecture](media/SpectroModel-Architecture.png)
