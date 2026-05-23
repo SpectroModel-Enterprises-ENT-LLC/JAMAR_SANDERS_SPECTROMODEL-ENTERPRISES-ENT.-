@@ -1,0 +1,100 @@
+Literature Review
+Part I: Quality Assurance in the SpectroModel.com Platform
+
+Objective: Ensure the system functions under load (Verification) and delivers genuine value to paying users (Validation).
+
+1. Implementation of Tools (Verification) Verification in SpectroModel was not just about passing tests, but about surviving conditions in the browser.
+Architectural Hardening: The logs from Nov 8 reveal a verification failure where the ML engine caused a "Stack Overflow" during finding. The Developer implemented 
+a "Web Worker" strategy (Oct 1) to offload DSP calculations from the main thread, verifying that the UI could remain responsive even during heavy Fourier Transform
+operations (Flanagan, 2020; Müller, 2015).
+
+Cross-Browser Integrity: Verification required solving the "AudioContext" initialization error (Nov 16), ensuring the signal processing pipeline functioned identically
+across Chrome, Firefox, and Safari without "startup artifacts" or static (React Team, 2024; Välimäki, 2017).
+
+Automated Defense: Instead of passive monitoring, the developer deployed "Security v6.0" (Dec 2) and "LimitLocker" (Nov 27), which actively verifies user behavior
+against rate limits and blocks "financial scripts" or malicious payloads before they execute (OWASP Foundation, 2023; National Institute of Standards and Technology, 2020).
+
+2. Validation (Utility & Market Fit) Validation confirmed that the platform wasn't just working, but was worth paying for.
+The "Real Math" Shift: A major validity challenge occurred in early October when the system relied on Language Learning Models (LLM) inference. The developer validated 
+that AI "hallucinations" were unacceptable for professional audio analysis (Goodfellow et al., 2016). The solution was a hard pivot (Oct 1 logs) to "Browser-Based DSP", 
+replacing AI guesses with deterministic Librosa-based algorithms for key detection and spectral analysis (Müller, 2015; Peeters, 2004).
+
+Economic Validation: The ultimate validation was the deployment of the "Subscription System" (Dec 3). By implementing "Premium Feature Locking" and "Tier Comparisons,"
+the developer moved the project from a theoretical tool to a validated SaaS product where utility is measured in revenue (Ries, 2011).
+
+User-Centric Validation: The addition of "Market Fit Research" (Oct 3) validated the predictive models against real-world industry data, ensuring the "Viral Score" wasn't 
+just a random number but a metric correlated with actual streaming trends (McKinsey & Company, 2022; Araújo & Cristovao, 2019).
+
+3. Reliability & Error Estimation Handling Instability: The logs highlight a recurring battle with "Network Errors" and "Upload Timeouts" (Nov 25). The developer addressed
+reliability by implementing "Exponential Backoff Retries" (Dec 2), ensuring that large WAV file uploads (up to 500MB) didn't fail silently on poor connections (Kleppmann, 2017; Bass et al., 2013).
+Data Integrity: To prevent "garbage in, garbage out," the developer enforced "SHA-256 checksums" (Oct 1) to cache analysis results. If a user uploads the exact same file
+twice, the system recognizes the hash and returns the cached result instantly, eliminating redundant processing errors (Stallings, 2017).
+
+Part II: Theoretical Approach – Quantum Protocol Scalability
+
+Scenario:
+
+1. Intent vs. Actual Outcome Intent: Information-Theoretic Security.
+Assessment: Just as the developer’s AI Sentinel watches for Ctrl+U, the Quantum Receiver watches for the Quantum Bit Error Rate (QBER). If a hacker tries to
+"view source" on the quantum channel, the QBER spikes above 11% (Stallings, 2017).
+
+2. Applicability: The "Decoy State" DefenseThe Attack: Hackers may effectively bypass security without detection.
+The Solution (Decoy State Protocol): This is the quantum equivalent of the developer’s Rotating IPs (Morris, 2016). If security actively monitors the line 
+(hacking the page), they inevitably change the statistics of the Decoy states differently than the Signal states.
+
+Result: The hacker’s presence is revealed immediately, triggering a system-wide lockdown (Live Sentinel alerting the team).
+
+3. Estimating Success: The success of the system is binary. It either detects the intruder or it fails. System\ Status = Secure
+if Sentinel Alerts = 0 AND QBER < 11%
+| Compromised if Sentinel Alerts > 0 OR QBER ≥ 11% 
+ 
+By blocking shortcuts and using rotating IPs, the developer maximizes the Efficiency Ratio, ensuring that the security team only spends time on genuine,
+sophisticated threats rather than automated bots or script kiddies (Bishop, 2006).
+Part III: Ethics in Research
+
+1. Integrate Institutioanl Review Board: Analyzing these issues from a human value and dignity standpoint highlights their moral weight. While exoplanet 
+research may appear distant from human impact, the technical practices of computational scientists contribute to broader cultures of trust, truthfulness,
+and scientific integrity. The Christian worldview emphasizes h human dignity and stewardship (Genesis 1:26–28), which includes responsible use of knowledge
+and technology. When making ethical decisions, a Christian orientation encourages transparency, humility, and respect for truth. For instance, avoiding data
+fabrication, reporting model limitations honestly, and designing algorithms that do not conceal uncertainty reflect a commitment to human dignity and integrity.
+Furthermore, technical choices, such as optimizing for sensitivity over false positives, shape how resources, telescope time, and scientific priorities are allocated, 
+ultimately influencing human collaboration and public trust in science. Ethical design ensures that computational tools serve people rather than mislead them.
+
+2. Ethical Norms: Professionals learn ethical norms through several pathways. Academic institutions introduce foundational research ethics, while professional 
+organizations such as the Association for Computing Machinery (ACM) and the Institute of Electrical and Electronics Engineers (IEEE) publish formal ethical codes.
+Peer-reviewed journals, conferences, and domain-specific bodies (e.g., NASA Exoplanet Science Institute) provide additional ethical guidance, particularly around
+transparency, data stewardship, and reproducibility. Mentorship and industry practice also shape ethical competence, reinforcing expectations of integrity, honesty, and accountability.
+
+Part IV:
+Objectivity and Subjectivity
+
+1. Objectivity and Subjectivity: Objectivity in data analysis and test analysis can be addressed with scientific principles (Chatterjee, S., and Simonoff, J. 2020). 
+Using nothing but a scientific procedure or method. If opinions and biases are reduced and the researcher uses science-backed studies and experiments, then the researcher will not alter much.
+Objectivity and people-centered approaches call for getting the thoughts of participants so science does not mean more than the person. Use the participants’ thoughts and their feedback to 
+create a philosophical experiment and humanitarian experiment. The beneficence statement in the internal review board’s consent ethics states to do no harm. Practice objective and 
+science-backed experiments and objectivity is addressed. In SpectroModel, the creator uses various methods for compiling data and testing data. Some included the stochastic method
+and basic statistical principles of standard deviation, variance, etc and this provided for a multivalent approach to research data collection and execution of the experiment. Most 
+of it is science-backed research applied to every tool. The rest is psychology and human thoughts/behavior for a human-centered website. The creator used the reviews from similar
+websites and Bachelors/Masters level research studies to improve the app. The creator will address subjectivity by doing the same and ensuring a no harm experiment is conducted.
+In SpectroModel, the only missing step in the business is marketing the app itself. The creator experiment will use marketing to determine the best app updates and project 
+management steps needed for improvement with user feedback, market churn, segmentation, automation and the availability of Meta Advantage+, Tik Tok, Linkedin, Instagram etc.
+to reach 50-1,000,000 people within 2 months. The creator has already reached 50,000 people within 3 days of marketing with these steps.
+
+2. Statistical Significance: Statistical Significance in research and data/tests analyses is already completed in SpectroModel. The creator uses in-app analyses methods 
+to conduct and predict the future of user input and sales of the app itself. This app predicts user product and content methods so users can use the best methods in their 
+marketing campaigns as well. The trajectory of a user’s campaign outcome is with the app’s knowledge and science-backed ability to provide recommendations, their own
+software reliance and product/content quantity etc. The app tells the user the statistical significance of any research or experimental outcome. P values of less than
+.05 (p<.05) mean the outcome and insights / correlations are statistically significant. This is done through the feedback and instant recommendations for how to approve 
+an audio or video uploaded for analyses. Tik Tok challenges, market campaign improvement using hit predictions and sales trajectories to know if the studio corrector 
+tool, which is a tool users upload audio tracks to and instantly mix and master the song, is needed or not. The tool allows users to add audio feedback, delay, 
+compression etc. The frequency changes to the frequency 432 hz, 440 hz, 444 hz, 528 hz etc. for different effects and then adding to the radio edit tool to 
+advance for a perfect track. The app uses zero-iteration mixing and mastering to remove any static and level, with science-backed information, any vocals and 
+even isolate tracks using Fourier methods. When a song gets an objective response in-app and the tool backed by physics and science of other sorts, the artists 
+know if song amendments are needed. The time series analyses tool is another way of projecting the song’s sales aside from the upload section of the app in analyses
+tools. The time series analysis tool is the best business tool because users get an interval based analyses result that further provides ways to improve sales and tracks created by artists.
+
+3. Stochastic Model: A stochastic model is used with statistical methods to create datasets and evaluate different coding datasets and analyses. The user may use 
+a dataset they generate with an integrative development environment or do research and create one. One may use quantitative analyses research articles to find 
+datasets to train data on and use that as a stochastic method for analyses and further evaluation steps and contextualization. The best distribution is Poisson distribution
+where users use coding principles such as data tuning and model training to create better datasets for evaluation. Distributing the data to each code part in any analysis
+is best for any model using convolutional neural networks etc. 
