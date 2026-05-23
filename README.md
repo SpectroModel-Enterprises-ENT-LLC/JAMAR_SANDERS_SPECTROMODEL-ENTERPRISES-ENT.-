@@ -1,3 +1,4 @@
+ source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 Jamar Sanders 5/22/2026 Completion Date
 
 Patented Hit Song Prediction Model Procedure
@@ -1965,18 +1966,14 @@ For more information and support, please contact spectromodelent@gmail.com
 
 ![Screenshot](media/visualizations/Screenshot%202026-05-18%20232305.png)
 
-![SpectroModel Enterprise Architecture](media/visualizations/SpectroModel-Architecture.png)
 # SpectroModel Enterprises (ENT.)
 
-AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, and enterprise-scale creative technology platform.
-
----
-
-# Platform Architecture
+# SpectroModel Enterprises (ENT.)
+![SpectroModel Logo](media/visualizations/SpectroModel__Logo.jpeg)
 
 ![SpectroModel Enterprise Architecture](media/visualizations/SpectroModel-Architecture.png)
 
----
+AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, and enterprise-scale creative technology platform.
 
 # Dashboard & Analytics
 
@@ -1996,8 +1993,14 @@ AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, an
 
 ![Support](media/visualizations/SpectroModel_Contacts_Support_Website_Image.jpg)
 
----
 
+<<<<<<< HEAD
 # Branding
 
 ![Logo](media/visualizations/SpectroModel_Logo.jpeg)
+=======
+
+---
+
+
+>>>>>>> 32ee9145 (Fix README image rendering)
