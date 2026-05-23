@@ -1,0 +1,14 @@
+src/pages/Projects.jsx:import { base44 } from '@/api/base44Client';
+src/pages/Projects.jsx:import { createPageUrl } from '@/utils';
+src/pages/Projects.jsx:import { useMLDataCollector } from '@/components/shared/MLDataCollector';
+src/pages/Projects.jsx:import { validateCSP, blockScriptInjection } from '@/components/shared/SecurityValidator';
+src/pages/Projects.jsx:import ProjectCard from '@/components/collaboration/ProjectCard';
+src/pages/Projects.jsx:import CreateProjectModal from '@/components/collaboration/CreateProjectModal';
+src/pages/Projects.jsx:import LiveSecurityDisplay from '@/components/shared/LiveSecurityDisplay';
+src/pages/Projects.jsx:import LiveThreatDisplay from '@/components/shared/LiveThreatDisplay';
+src/pages/DashboardCustomizer.jsx:import { Card, CardContent, Button } from '@/components/ui/index';
+src/pages/MarketResearch.jsx:import { validateCSP, blockScriptInjection } from '@/components/shared/SecurityValidator';
+src/pages/MarketResearch.jsx:import { useMLDataCollector } from '@/components/shared/MLDataCollector';
+src/pages/MarketResearch.jsx:import LiveSecurityDisplay from '@/components/shared/LiveSecurityDisplay';
+src/pages/MarketResearch.jsx:import LimitLocker from '@/components/shared/LimitLocker';
+src/pages/MarketResearch.jsx:import LiveThreatDisplay from '@/components/shared/LiveThreatDisplay';

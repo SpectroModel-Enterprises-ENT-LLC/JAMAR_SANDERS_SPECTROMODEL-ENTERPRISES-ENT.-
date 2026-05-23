@@ -1,5 +1,0 @@
-import React from "react";
-
-export default function UserNotRegisteredError() {
-  return React.createElement("div", null, "User not registered");
-}
