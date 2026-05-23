@@ -1,4 +1,5 @@
-Hit Song Prediction Model Procedure
+Jamar Sanders 5/22/2026 Completion Date
+Patented Hit Song Prediction Model Procedure
 
 1. Sign Up and Setup for APIs and Machine Learning Platforms
 
