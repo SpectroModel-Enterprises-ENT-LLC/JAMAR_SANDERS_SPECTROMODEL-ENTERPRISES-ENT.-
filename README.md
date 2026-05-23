@@ -1,7 +1,7 @@
  source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 
  
-## Jamar Sanders Bio: 
+## Jamar Sanders' Bio: 
 
 Jamar Sanders is a multidisciplinary technologist, developer, digital creator, and music artist focused on the intersection of artificial intelligence, data science, multimedia systems, and creative technology. He is the founder and architect behind **SpectroModel Enterprises (ENT.)**, an enterprise-scale platform integrating machine learning, digital signal processing (DSP), predictive analytics, multimedia generation, and music intelligence systems into a unified ecosystem.
 
