@@ -48,7 +48,7 @@ src/components/AutoHealingMonitor.jsx
 src/components/Base44StaticRemover.jsx
 src/components/BrowserProceduralGenerator.jsx
 src/components/CameraMotionControl.jsx
-src/components/Camera
+src/components/Camera  
 src/components/CameraVectorPredictor.jsx
 src/components/CenterPanningExtractor.jsx
 src/components/ChangeAuditDisplay.jsx
