@@ -1968,7 +1968,7 @@ For more information and support, please contact spectromodelent@gmail.com
 
 ![Screenshot](media/visualizations/Screenshot%202026-05-22%20202646.png)
 
-![SpectroModel Logo](media/visualizations/SpectroModel_Logo.jpeg)
+![SpectroModel Logo](./media/visualizations/SpectroModel__Logo.jpeg)
 AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, and enterprise-scale creative technology platform.
 
 # Dashboard & Analytics
