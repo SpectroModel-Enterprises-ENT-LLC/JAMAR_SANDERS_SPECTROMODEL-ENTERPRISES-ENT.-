@@ -1941,28 +1941,42 @@ npm run build
 For more information and support, please contact spectromodelent@gmail.com
 # Screenshots
 
-![Screenshot](media/Screenshot%202026-03-04%20184523.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/image-1.png
 
-![Screenshot](media/Screenshot%202026-04-19%20142117.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/image.png
 
-![Screenshot](media/Screenshot%202026-04-19%20142139.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-03-04 184523.png
 
-![Screenshot](media/Screenshot%202026-05-06%20232743.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-04-19 142117.png
 
-![Screenshot](media/Screenshot%202026-05-06%20233121.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-04-19 142139.png
 
-![Screenshot](media/Screenshot%202026-05-07%20090322.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-06 232743.png
 
-![Screenshot](media/Screenshot%202026-05-07%20090341.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-06 233121.png
 
-![Screenshot](media/Screenshot%202026-05-08%20132556.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-07 090322.png
 
-![Screenshot](media/Screenshot%202026-05-17%20115737.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-07 090341.png
 
-![Screenshot](media/Screenshot%202026-05-17%20115754.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-08 132556.png
 
-![Screenshot](media/Screenshot%202026-05-17%20115808.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-17 115737.png
 
-![Screenshot](media/Screenshot%202026-05-18%20232305.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-17 115754.png
 
-![SpectroModel Enterprise Architecture](media/SpectroModel-Architecture.png)
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-17 115808.png
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/Screenshot 2026-05-18 232305.png
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/SpectroModel_Contacts_Support_Website_Image.jpg
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/SpectroModel_Copyright_Governance_Intellectual_Property_Website_Image.jpg
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/SpectroModel_Dashboard_Website_Image_Analysis.jpg
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/SpectroModel_Data_Download_Website_Image.jpg
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/SpectroModel_Logo.jpeg
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/media/visualizations/SpectroModel-Architecture.png
