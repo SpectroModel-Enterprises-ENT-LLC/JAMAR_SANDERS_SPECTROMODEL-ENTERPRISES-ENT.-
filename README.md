@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
  source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 
  
@@ -16,10 +16,9 @@ His long-term vision centers around building scalable intelligent platforms that
 
 
 5/22/2026 Completion Date
-=======
+
 nano README.md source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 Jamar Sanders 5/22/2026 Completion Date
->>>>>>> 9e5d9287 (Add headshot image to README)
 
 Patented Hit Song Prediction Model Procedure
 
