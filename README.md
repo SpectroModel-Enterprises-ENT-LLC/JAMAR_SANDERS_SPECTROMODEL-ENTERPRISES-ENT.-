@@ -2001,11 +2001,3 @@ AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, an
 # Branding
 
 ![Logo](media/visualizations/SpectroModel_Logo.jpeg)
-
----
-
-# Additional Visualizations
-
-![Visualization](media/visualizations/image.png)
-
-![Visualization](media/visualizations/image-1.png)
