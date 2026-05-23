@@ -48,6 +48,7 @@ Mistakes to Avoid:
 
 import requests
 headers = {'Authorization': 'Bearer YOUR_API_TOKEN'}
+ source /workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/.venv/bin/activate
 response = requests.get('https://api.genius.com/songs/ID', headers=headers)
 data = response.json()
 
@@ -1964,3 +1965,46 @@ For more information and support, please contact spectromodelent@gmail.com
 ![Screenshot](media/visualizations/Screenshot%202026-05-18%20232305.png)
 
 ![SpectroModel Enterprise Architecture](media/visualizations/SpectroModel-Architecture.png)
+# SpectroModel Enterprises (ENT.)
+
+AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, and enterprise-scale creative technology platform.
+
+---
+
+# Platform Architecture
+
+![SpectroModel Enterprise Architecture](media/visualizations/SpectroModel-Architecture.png)
+
+---
+
+# Dashboard & Analytics
+
+![Dashboard](media/visualizations/SpectroModel_Dashboard_Website_Image_Analysis.jpg)
+
+![Data Download](media/visualizations/SpectroModel_Data_Download_Website_Image.jpg)
+
+---
+
+# Copyright & Governance
+
+![Governance](media/visualizations/SpectroModel_Copyright_Governance_Intellectual_Property_Website_Image.jpg)
+
+---
+
+# Support & Contact Systems
+
+![Support](media/visualizations/SpectroModel_Contacts_Support_Website_Image.jpg)
+
+---
+
+# Branding
+
+![Logo](media/visualizations/SpectroModel_Logo.jpeg)
+
+---
+
+# Additional Visualizations
+
+![Visualization](media/visualizations/image.png)
+
+![Visualization](media/visualizations/image-1.png)
