@@ -44,3 +44,11 @@ For more information and support, please contact Base44 support at app@base44.co
 
 ![Screenshot](media/Screenshot%202026-05-18%20232305.png)
 
+
+
+
+## Technical Line Drawings
+
+/workspaces/SPECTROMODEL-ENTERPRISES-ENT.-/Screenshot 2026-05-22 202646.png
+
+![alt text](image-1.png)
