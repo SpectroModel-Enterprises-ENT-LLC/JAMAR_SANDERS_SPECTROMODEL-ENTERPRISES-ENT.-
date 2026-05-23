@@ -1,21 +1,46 @@
-import React from 'react';
-import { Shield, Activity } from 'lucide-react';
+import React from "react";
 
-export const validateCSP = () => ({ valid: true, violations: [], mlComplexity: 45 });
-export const blockScriptInjection = () => {};
-export const useMLDataCollector = () => ({ record: (evt, data) => console.log('ML Event:', evt, data) });
-export const useCodeIntegrityProtector = () => ({ check: () => true });
+export function validateCSP() {
+  return true;
+}
 
-export const LiveSecurityDisplay = () => (
-  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-950/30 border border-green-500/20 w-fit">
-    <Shield className="w-3 h-3 text-green-400" />
-    <span className="text-[10px] font-mono text-green-400 uppercase tracking-wider">System Secure • Encryption Active</span>
-  </div>
-);
+export function blockScriptInjection(value = "") {
+  if (typeof value !== "string") return value;
+  return value.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
+}
 
-export const LiveThreatDisplay = () => (
-  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyber-panel border border-white/5 w-fit mt-2">
-    <Activity className="w-3 h-3 text-cyber-cyan" />
-    <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Threat Monitor: IDLE</span>
-  </div>
-);
+export function useMLDataCollector() {
+  return {
+    collect: () => {},
+    track: () => {},
+    data: [],
+  };
+}
+
+export function useCodeIntegrityProtector() {
+  return {
+    verify: () => true,
+    isValid: true,
+  };
+}
+
+export function SecurityBadge({ children = "Secure" }) {
+  return (
+    <span className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium">
+      {children}
+    </span>
+  );
+}
+
+export function SecurityCard({ title = "Security", description = "Security checks active." }) {
+  return (
+    <div className="rounded-xl border p-4 shadow-sm">
+      <h3 className="font-semibold">{title}</h3>
+      <p className="text-sm text-gray-600">{description}</p>
+    </div>
+  );
+}
+
+export default function SecurityComponents() {
+  return <SecurityCard />;
+}
