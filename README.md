@@ -1966,15 +1966,9 @@ For more information and support, please contact spectromodelent@gmail.com
 
 ![Screenshot](media/visualizations/Screenshot%202026-05-18%20232305.png)
 
-# SpectroModel Enterprises (ENT.)
-
-# SpectroModel Enterprises (ENT.)
-# SpectroModel Enterprises (ENT.)
+![Screenshot](media/visualizations/Screenshot%202026-05-22%20202646.png)
 
 ![SpectroModel Logo](media/visualizations/SpectroModel_Logo.jpeg)
-
-![SpectroModel Enterprise Architecture](media/visualizations/SpectroModel-Architecture.png)
-
 AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, and enterprise-scale creative technology platform.
 
 # Dashboard & Analytics
@@ -1992,17 +1986,6 @@ AI-driven music analytics, DSP, multimedia intelligence, predictive modeling, an
 ---
 
 # Support & Contact Systems
-
 ![Support](media/visualizations/SpectroModel_Contacts_Support_Website_Image.jpg)
 
 
-<<<<<<< HEAD
-# Branding
-
-![Logo](media/visualizations/SpectroModel_Logo.jpeg)
-=======
-
----
-
-
->>>>>>> 32ee9145 (Fix README image rendering)
