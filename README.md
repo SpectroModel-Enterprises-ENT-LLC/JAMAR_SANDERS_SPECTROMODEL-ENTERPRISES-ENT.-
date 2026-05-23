@@ -1965,3 +1965,5 @@ For more information and support, please contact spectromodelent@gmail.com
 
 ![Screenshot](media/Screenshot%202026-05-18%20232305.png)
 
+![Screenshot](media/Screenshot%202026-05-22%20232646.png)
+
