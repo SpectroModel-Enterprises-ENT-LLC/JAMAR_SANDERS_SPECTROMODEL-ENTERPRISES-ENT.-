@@ -27,8 +27,18 @@ LLC has the right to use maximum legal force to seek prosecution of those found 
 hacking etc. any user account(s) unlawfully. 
 
 http://spectromodel.com/terms
+
+
 http://spectromodel.com/systemcheck
+
+
 https://spectromodel.com/VersionHistory
+
+
 https://spectromodel.com/Support
+
+
 https://spectromodel.com/PrivacyPolicy
+
+
 https://spectromodel.com/Support
