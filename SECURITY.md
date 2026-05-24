@@ -25,3 +25,5 @@ support page and/or download their data in their own application. SpectroModel E
 all users and interactors with the Master Service Agreement that explains that SpectroModel Enterprises (ENT.)
 LLC has the right to use maximum legal force to seek prosecution of those found auditing, stealing, requesting, 
 hacking etc. any user account(s) unlawfully. 
+
+http://spectromodel.com/terms
