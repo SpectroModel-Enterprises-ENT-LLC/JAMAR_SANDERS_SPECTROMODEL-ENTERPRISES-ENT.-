@@ -292,7 +292,7 @@ export const MasterAgreementPart2 = () => (
         <p>Sharing "XXX adult videos" is strictly prohibited and constitutes defamation of the SpectroModel brand. Violators will be reported to relevant authorities.</p>
       </Article>
       <Article title="26.3 FORGERY & THEFT">
-        <p>Forging or stealing artist work is prohibited. The Company enforces IP rights and cooperates with legal entities to protect Creators.</p>
+        <p>Forging or stealing artist work is prohibited. The Company enforces IP rights and cooperates with legal entities when mandated by court order and warrant to protect Creators.</p>
       </Article>
     </div>
 
