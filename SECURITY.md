@@ -35,9 +35,6 @@ http://spectromodel.com/systemcheck
 https://spectromodel.com/VersionHistory
 
 
-https://spectromodel.com/Support
-
-
 https://spectromodel.com/PrivacyPolicy
 
 
